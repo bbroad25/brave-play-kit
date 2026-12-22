@@ -16,11 +16,14 @@ h2{font-size:30px;margin:48px 0 12px}
 ol li{margin:8px 0}
 pre{white-space:pre-wrap;background:#2e2a3a;color:#f6f0ff;border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
 .note{font-size:15px;opacity:.8}
+form label{display:block;font-weight:700;margin:14px 0 4px}
+form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:10px 12px;border-radius:12px;border:2px solid #ead9c4;background:#fffdf9}
+form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}form .chk input{margin-top:6px;width:20px;height:20px;flex:none}
 </style></head><body><div class="wrap">
 <div style="font-size:56px">🎈</div>
 <h1>Brave Play <span>Kit</span></h1>
 <p class="lead">Make a little game that helps your kid feel brave, built around their own fear, their own pets and places, and their favorite things.</p>
-<a class="btn" href="#make">Make one for your kid</a><a class="btn alt" href="https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG">Play Tie It Down</a>
+<a class="btn" href="#make">Make one yourself</a><a class="btn" href="#request" style="background:#7a6ad8;box-shadow:0 5px 0 #5a4ab0">Ask us to make one</a><a class="btn alt" href="https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG">Play Tie It Down</a>
 
 <h2>How it started</h2>
 <div class="card"><p>A 4-year-old was scared of wind and inflatable holiday decorations for over a year. Her dad used Claude to build <b>Tie It Down</b>: she blows up inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay safe.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p></div>
@@ -71,9 +74,35 @@ After the first version, I'll tell you how my child reacted and we'll adjust it 
 <h2>Is it helping?</h2>
 <div class="card"><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn alt" href="tools/bravery-check/">Open the bravery check</a></div>
 
+<h2 id="request">Want us to make one for you?</h2>
+<div class="card"><p>Tell us about your child's fear and what they love. We'll build a custom game by hand and email you a link that opens on a phone or iPad, plus a one-page guide to playing it together. Free while we're testing this out.</p>
+<form id="req">
+<label>Your email (to send the game)<input type="email" name="email" required autocomplete="email"></label>
+<label>Child's age<select name="age" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+<label>What are they scared of (or struggling with)?<textarea name="fear" rows="2" required placeholder="e.g. dogs coming close, the vacuum, getting a haircut"></textarea></label>
+<label>What do they do when they're scared?<textarea name="reaction" rows="2" placeholder="e.g. freezes, cries, hides behind me"></textarea></label>
+<label>What do they love?<textarea name="loves" rows="2" required placeholder="e.g. unicorns, trucks, the color green, pasta"></textarea></label>
+<label>What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
+<label>They'll play on<select name="device"><option>Phone</option><option>iPad or tablet</option><option>Either</option></select></label>
+<label class="chk"><input type="checkbox" name="ok" required> I didn't include my child's name, photos or anything identifying, and I understand this is a playful tool, not therapy.</label>
+<button class="btn" type="submit">Send my request</button>
+<p id="reqMsg" class="note" role="status"></p>
+</form></div>
 <h2>When to see a professional</h2>
 <div class="card"><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p><p class="note">Sharing your story? Leave out names and photos. <a href="CONTRIBUTING.md">How to share</a> · <a href="guides/parent-guide.md">Parent guide</a> · <a href="guides/safety.md">Safety</a> · <a href="guides/privacy.md">Privacy</a></p></div>
 <p class="note" style="margin-top:40px">Open source. Code MIT, guides CC BY 4.0.</p>
 </div>
+<script>
+/* ---- Request form settings: fill in ONE of these before launch ----
+   REQUEST_ENDPOINT: a form service URL that accepts POSTs, e.g. https://formspree.io/f/XXXXXXX (free tier)
+   REQUEST_EMAIL: fallback, opens the parent's email app with their answers filled in */
+const REQUEST_ENDPOINT='';
+const REQUEST_EMAIL='';
+document.getElementById('req').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=document.getElementById('reqMsg'),d=Object.fromEntries(new FormData(f).entries());
+ const ok=()=>{f.reset();msg.textContent='Thank you! We got your request and will email you, usually within a week.'};
+ if(REQUEST_ENDPOINT){try{const r=await fetch(REQUEST_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});if(r.ok)return ok();throw 0}catch(_){msg.textContent='Sorry, that did not send. Please try again in a minute.';return}}
+ if(REQUEST_EMAIL){const body=Object.entries(d).filter(([k])=>k!=='ok').map(([k,v])=>k+': '+v).join('\n');location.href='mailto:'+REQUEST_EMAIL+'?subject='+encodeURIComponent('Brave Play game request')+'&body='+encodeURIComponent(body);msg.textContent='Your email app should open with your answers. Just press send.';return}
+ msg.textContent='Requests are not open yet. Check back soon!'});
+</script>
 <script>document.getElementById('copy').onclick=async e=>{const t=document.getElementById('prompt').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied!'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected, now copy'}setTimeout(()=>e.target.textContent='Copy the prompt',2000)}</script>
 </body></html>

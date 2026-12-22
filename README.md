@@ -11,6 +11,8 @@ That's one family's story, not a promise. The point: any parent can now build a 
 2. Paste it into Claude.
 3. Play it with your kid, then tell Claude what happened and adjust.
 
+Or ask us to build one: fill in the request form on the website.
+
 Or skip the AI entirely: copy the [Brave Ladder template](templates/) and edit its settings.
 
 ## Check whether it's helping
@@ -25,6 +27,7 @@ Use the [bravery check](guides/bravery-check.md): rate how scared your child is 
 - [guides/parent-guide.md](guides/parent-guide.md): playtesting tips
 - [guides/safety.md](guides/safety.md): when to see a professional
 - [guides/privacy.md](guides/privacy.md): kids' privacy rules for every game
+- [guides/request-workflow.md](guides/request-workflow.md): how game requests get built and followed up
 - [CONTRIBUTING.md](CONTRIBUTING.md): share a story or an idea
 
 ## When to see a professional
