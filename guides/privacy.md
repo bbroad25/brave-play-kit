@@ -6,7 +6,7 @@ Brave Play games are built to collect nothing about children. Keep it that way.
 - **No accounts, no analytics, no tracking.** No Google Analytics, pixels or third-party scripts that track visitors.
 - **No data leaves the device.** Progress (stickers, ratings) is saved only in the browser's local storage on that device.
 - **No real kids in shared games.** Remove real names, faces, voices and photos of children and family before sharing. Use editable settings or generic labels ("Big Sister", "Grandma's dog").
-- **No uploads of children's photos** to the public gallery, ever.
+- **Never upload children's photos** to this repo or the site.
 
 ## Why it matters
 In the US, COPPA requires verifiable parental consent before a website collects personal information from children under 13. In the EU and UK, GDPR and the Age Appropriate Design Code add similar protections. Collecting nothing is the simplest way to stay clear of all of them.
