@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brave Play Kit</title>
+<meta name="description" content="Make a little game that helps your kid feel brave.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ee;--ink:#3a2a20;--accent:#ff7a5c;--mint:#5fc9a8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:32px max(18px,env(safe-area-inset-left))}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(40px,9vw,64px);margin:12px 0}h1 span{color:var(--accent)}
+h2{font-size:30px;margin:48px 0 12px}
+.lead{font-size:21px}
+.btn{display:inline-block;background:var(--accent);color:#fff;font-family:Fredoka;font-size:20px;padding:12px 22px;border-radius:16px;text-decoration:none;box-shadow:0 5px 0 #d4583c;margin:6px 8px 6px 0}
+.btn.alt{background:var(--mint);box-shadow:0 5px 0 #3fa686}
+.card{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 6px 24px rgba(80,50,20,.08);margin:16px 0}
+ol li{margin:8px 0}
+pre{white-space:pre-wrap;background:#2e2a3a;color:#f6f0ff;border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
+.note{font-size:15px;opacity:.8}
+</style></head><body><div class="wrap">
+<div style="font-size:56px">🎈</div>
+<h1>Brave Play <span>Kit</span></h1>
+<p class="lead">Make a little game that helps your kid feel brave, built around their own fear, their own pets and places, and their favorite things.</p>
+<a class="btn" href="#make">Make one for your kid</a><a class="btn alt" href="https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG">Play Tie It Down</a>
+
+<h2>How it started</h2>
+<div class="card"><p>A 4-year-old was scared of wind and inflatable holiday decorations for over a year. Her dad used Claude to build <b>Tie It Down</b>: she blows up inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay safe.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p></div>
+
+<h2>The 8 rules</h2>
+<ol>
+<li><b>The child is in charge.</b> Nothing scary happens until they tap for it.</li>
+<li><b>A big stop button, always.</b> It works instantly, every time.</li>
+<li><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</li>
+<li><b>Small brave steps, any order.</b> Praise every rung, even the easiest.</li>
+<li><b>Make it silly and safe.</b> Laughter and fear don't fit in the same moment.</li>
+<li><b>Make it theirs.</b> Their pets, places and favorite things.</li>
+<li><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</li>
+<li><b>Bridge to real life.</b> Play together, then let them choose how close to go.</li>
+</ol>
+
+<h2 id="make">Make one in 5 minutes</h2>
+<ol><li>Copy the prompt below and fill in the brackets.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
+<button class="btn" id="copy">Copy the prompt</button>
+<pre id="prompt">Please build a simple game I can play with my child on a phone or iPad.
+
+About my child:
+- Name: [first name or nickname]
+- Age: [age]. Reading level: [can't read yet / early reader / reads well]
+- They love: [shows, animals, colors, foods, toys, places]
+
+The fear (or challenge):
+- What scares them: [e.g. dogs licking them, wind knocking things over, the doctor, the dark, loud toilets]
+- What exactly happens when they get scared: [e.g. they freeze, cry, hide behind me]
+- The real-life moment I'd like them to handle: [e.g. saying hi to Grandma's dog]
+- Real people, pets or places to include: [e.g. Grandma's chocolate lab]
+
+Game rules, please follow all of them:
+1. My child is always in charge. Nothing scary happens until they tap for it.
+2. Add a big, always-visible STOP or WAIT button that instantly pauses or calms everything.
+3. Let my child be the one who causes the scary moment (they press the button that makes it happen).
+4. Offer small brave steps from easy and far to close and brave, in any order. Praise every step, including the easiest one. Never shame stopping.
+5. Keep it silly and friendly. Nothing is mean or truly scary.
+6. Use their favorite things to make it theirs.
+7. Reward bravery with stars, stickers or a collection.
+8. Speak every instruction out loud if my child can't read yet, and use big buttons.
+
+After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre>
+
+<h2>Please read</h2>
+<div class="card"><p>These are playful tools for parents, not therapy or medical advice. Never force a step. If a fear lasts months, causes panic or keeps your child from normal life, talk to your pediatrician about a child psychologist.</p><p class="note">Sharing a game? Remove real names and photos first. <a href="CONTRIBUTING.md">How to share</a> · <a href="guides/parent-guide.md">Parent guide</a> · <a href="guides/safety.md">Safety</a></p></div>
+<p class="note" style="margin-top:40px">Open source. Code MIT, guides CC BY 4.0.</p>
+</div>
+<script>document.getElementById('copy').onclick=async e=>{const t=document.getElementById('prompt').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied!'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected, now copy'}setTimeout(()=>e.target.textContent='Copy the prompt',2000)}</script>
+</body></html>
