@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bravery Check</title>
+<style>
+:root{--bg:#fff8ee;--ink:#3a2a20;--accent:#ff7a5c;--mint:#5fc9a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:24px 18px}
+h1{margin:6px 0 4px}label{font-weight:700;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:12px;border:2px solid #e8d8c4;background:#fff}
+.faces{display:flex;gap:8px}.faces button{flex:1;font-size:34px;padding:8px 0;border-radius:14px;border:3px solid transparent;background:#fff;cursor:pointer}
+.faces button.on{border-color:var(--accent);background:#fff1ea}
+.faces small{display:block;font-size:12px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:12px 20px;font:700 18px system-ui;margin-top:16px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:12px;overflow:hidden}td,th{padding:8px;border-bottom:1px solid #f0e4d4;text-align:left;font-size:15px}
+.bar{display:inline-block;height:12px;border-radius:6px;background:var(--mint)}
+.note{font-size:14px;opacity:.75}
+</style></head><body><div class="wrap">
+<h1>Bravery Check</h1>
+<p>Rate how scared your child is of the real thing. Do it before the first game, then after a day, a week and a month.</p>
+<label for="fear">The fear</label><input id="fear" placeholder="e.g. dogs coming close">
+<label for="when">When is this check?</label><select id="when"><option>Before playing</option><option>After 1 day</option><option>After 1 week</option><option>After 1 month</option><option>Other</option></select>
+<label>How scared? (1 = not at all, 5 = very scared)</label>
+<div class="faces" id="faces"></div>
+<label for="what">What did they do around the real thing?</label><textarea id="what" rows="2" placeholder="e.g. hid behind me when a neighbor's dog walked by"></textarea>
+<button class="btn" id="save">Save this check</button>
+<h2 style="margin-top:32px">History</h2>
+<table id="hist"><tr><th>Date</th><th>When</th><th>Scared</th><th>Notes</th></tr></table>
+<button class="btn" id="clear" style="background:#bbb">Clear history</button>
+<p class="note">Saved only in this browser on this device. Nothing is sent anywhere.</p>
+</div><script>
+const F=[['😌','1'],['🙂','2'],['😐','3'],['😟','4'],['😱','5']];let pick=0;
+const fx=document.getElementById('faces');F.forEach((f,i)=>{const b=document.createElement('button');b.innerHTML=f[0]+'<small>'+f[1]+'</small>';b.onclick=()=>{pick=i+1;[...fx.children].forEach((c,j)=>c.classList.toggle('on',j===i))};fx.appendChild(b)});
+const load=()=>{try{return JSON.parse(localStorage.getItem('braveChecks')||'[]')}catch(e){return[]}},store=a=>{try{localStorage.setItem('braveChecks',JSON.stringify(a))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){const t=document.getElementById('hist');t.innerHTML='<tr><th>Date</th><th>When</th><th>Scared</th><th>Notes</th></tr>';load().forEach(r=>{t.insertAdjacentHTML('beforeend',`<tr><td>${esc(r.d)}</td><td>${esc(r.w)}</td><td><span class="bar" style="width:${r.s*18}px"></span> ${r.s}</td><td>${esc(r.fear)}${r.n?': '+esc(r.n):''}</td></tr>`)})}
+document.getElementById('save').onclick=()=>{if(!pick){alertBox('Pick a face first.');return}const a=load();a.push({d:new Date().toLocaleDateString(),w:document.getElementById('when').value,s:pick,fear:document.getElementById('fear').value,n:document.getElementById('what').value});store(a);render();document.getElementById('what').value=''};
+document.getElementById('clear').onclick=e=>{if(e.target.dataset.sure){store([]);render();e.target.textContent='Clear history';delete e.target.dataset.sure}else{e.target.dataset.sure=1;e.target.textContent='Tap again to clear'}};
+function alertBox(m){const b=document.getElementById('save');b.textContent=m;setTimeout(()=>b.textContent='Save this check',1600)}
+render();
+</script></body></html>

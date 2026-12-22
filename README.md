@@ -11,15 +11,24 @@ That's one family's story, not a promise. The point: any parent can now build a 
 2. Paste it into Claude.
 3. Play it with your kid, then tell Claude what happened and adjust.
 
+Or skip the AI entirely: copy the [Brave Ladder template](templates/) and edit its settings.
+
+## Check whether it's helping
+Use the [bravery check](guides/bravery-check.md): rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It takes a minute and stays on your device.
+
 ## What's here
 - [RULES.md](RULES.md): the 8 brave-play design rules
 - [prompts/](prompts/): the template prompt and real build prompts
-- [games/tie-it-down](games/tie-it-down/): play the original ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
+- [templates/](templates/): Brave Ladder, a ready-to-edit game that follows all 8 rules
+- [games/](games/): the gallery, starting with Tie It Down ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
+- [tools/bravery-check](tools/bravery-check/): the before-and-after check
 - [guides/parent-guide.md](guides/parent-guide.md): playtesting tips
-- [guides/safety.md](guides/safety.md): not therapy, privacy, and when to get professional help
-- [CONTRIBUTING.md](CONTRIBUTING.md): share your game
+- [guides/safety.md](guides/safety.md): when to see a professional
+- [guides/privacy.md](guides/privacy.md): kids' privacy rules for every game
+- [CONTRIBUTING.md](CONTRIBUTING.md): share a game or a story (privacy check required)
+- [ROADMAP.md](ROADMAP.md): where this is going
 
-## Important
-These are playful tools for parents, not treatment. If a fear lasts months, causes panic or keeps your child from normal life, talk to your pediatrician.
+## When to see a professional
+These are playful tools for parents, not treatment. If a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse, talk to your pediatrician about a child psychologist. More in [guides/safety.md](guides/safety.md).
 
 Code: MIT. Guides and prompts: CC BY 4.0.
