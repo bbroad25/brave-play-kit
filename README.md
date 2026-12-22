@@ -20,13 +20,12 @@ Use the [bravery check](guides/bravery-check.md): rate how scared your child is 
 - [RULES.md](RULES.md): the 8 brave-play design rules
 - [prompts/](prompts/): the template prompt and real build prompts
 - [templates/](templates/): Brave Ladder, a ready-to-edit game that follows all 8 rules
-- [games/](games/): the gallery, starting with Tie It Down ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
+- [games/tie-it-down](games/tie-it-down/): play the original ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
 - [tools/bravery-check](tools/bravery-check/): the before-and-after check
 - [guides/parent-guide.md](guides/parent-guide.md): playtesting tips
 - [guides/safety.md](guides/safety.md): when to see a professional
 - [guides/privacy.md](guides/privacy.md): kids' privacy rules for every game
-- [CONTRIBUTING.md](CONTRIBUTING.md): share a game or a story (privacy check required)
-- [ROADMAP.md](ROADMAP.md): where this is going
+- [CONTRIBUTING.md](CONTRIBUTING.md): share a story or an idea
 
 ## When to see a professional
 These are playful tools for parents, not treatment. If a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse, talk to your pediatrician about a child psychologist. More in [guides/safety.md](guides/safety.md).

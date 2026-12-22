@@ -1,17 +1,11 @@
-# Sharing a game
+# Contributing
 
-1. Put your game in `games/<short-name>/index.html` (one self-contained file is best).
-2. Add a short `README.md` next to it: the challenge, the age range, how the game follows the [8 rules](RULES.md), and your prompts if you're willing to share them.
-3. Add a row to [games/README.md](games/README.md).
-4. Pass the privacy check below, then open a pull request.
+The most helpful thing right now is a story: how a brave-play game went for your family. Open an issue with the "Share a story" template. Before-and-after [bravery check](guides/bravery-check.md) ratings are especially useful.
 
-## Privacy check (required)
-- [ ] No real names of children or family (use editable settings or generic labels like "Big Sister").
-- [ ] No photos, videos or voice recordings of real children or family.
-- [ ] No analytics, trackers, ads or third-party scripts that track visitors.
-- [ ] Nothing is sent off the device. Progress uses local storage only.
-- [ ] No licensed characters (use original look-alikes).
-- [ ] No claims that the game treats or cures anything.
+Ideas, fixes and requests for a game for a specific fear are welcome as issues too.
 
-## Sharing a story instead
-Open an issue with the "Share a story" template. Before-and-after [bravery check](guides/bravery-check.md) ratings are especially helpful. Leave out names and photos.
+## Privacy, always
+Whatever you share:
+- No real names, photos, videos or voice recordings of children or family.
+- No claims that a game treats or cures anything.
+- Code added here must not track visitors or send anything off the device. See [guides/privacy.md](guides/privacy.md).
