@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make your own: Brave Play Kit</title>
+<meta name="description" content="A fill-in-the-blanks prompt for building a small game around your child. No coding."><meta property="og:title" content="Make your own: Brave Play Kit"><meta property="og:description" content="A fill-in-the-blanks prompt for building a small game around your child. No coding."><meta property="og:image" content="https://brave-play-kit.vercel.app/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><a href="../" aria-label="Brave Play Kit home"><img src="../img/t-name.webp" alt="" width="309" height="61" style=""></a><nav><a href="../#games">Games</a><a href="../parents/">For parents</a></nav></header>
+<main><div class="top"><div><h1 aria-label="Make your own"><img src="../img/t-make.webp" alt="" width="492" height="93" style="width:min(100%,492px)"></h1><p>No coding. You fill in a few blanks and an AI builds the game.</p></div><span class="s " aria-hidden="true" style="aspect-ratio:430/262;background-image:url(../img/p-make.webp);"></span></div>
+<div class="two"><div><ol style="font-size:20px"><li>Copy the prompt and fill in Part 1. Leave Part 2 alone.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
+<button class="btn" id="copy">Copy the prompt</button><p class="small" style="margin-top:12px">Whatever you paste is shared with that AI service, so use a nickname.</p>
+<section style="margin-top:26px"><h2 class="h">The 8 rules we build by</h2><ol style="margin:0">
+<li><b>The child is in charge.</b> Nothing scary happens until they tap for it.</li><li><b>There's always an easy way to stop.</b> If something scary can keep going, a big STOP button ends it right away.</li><li><b>The child causes the scary moment.</b> It feels different when you're the one pressing the button.</li><li><b>Small steps, any order.</b> Praise every one, even the easiest.</li><li><b>Make it silly.</b> A party hat can make a tricky thing easier to look at.</li><li><b>Make it theirs.</b> Their pets, places and favorite things.</li><li><b>Reward trying, not finishing.</b> Stars, stickers, a collection.</li><li><b>Bridge to real life.</b> Play together, then let them choose how close to go.</li></ol></section></div>
+<div><h2 class="h">The prompt</h2><pre id="prompt" tabindex="0" style="max-height:660px">Please build a simple game I can play with my child on a phone or iPad.
+
+=== PART 1: FILL THIS IN ===
+
+About my child:
+- Name: [a nickname is fine]
+- Age: [age]. Reading level: [can't read yet / early reader / reads well]
+- They love: [shows, animals, colors, foods, toys, places]
+
+The fear (or challenge):
+- What scares them: [e.g. dogs licking them, wind knocking things over, the doctor, the dark, loud toilets]
+- What exactly happens when they get scared: [e.g. they freeze, cry, hide behind me]
+- The real-life moment I'd like them to handle: [e.g. saying hi to Grandma's dog]
+- Real people, pets or places to include: [e.g. Grandma's chocolate lab]
+
+=== PART 2: LEAVE THIS PART AS IT IS ===
+
+Game rules, please follow all of them:
+1. My child is always in charge. Nothing scary happens until they tap for it.
+2. Add a big, always-visible STOP or WAIT button that instantly pauses or calms everything.
+3. Let my child be the one who causes the scary moment (they press the button that makes it happen).
+4. Offer small brave steps from easy and far to close and brave, in any order. Praise every step, including the easiest one. Never shame stopping.
+5. Keep it silly and friendly. Nothing is mean or truly scary.
+6. Use their favorite things to make it theirs.
+7. Reward bravery with stars, stickers or a collection.
+8. Speak every instruction out loud if my child can't read yet, and use big buttons.
+
+How it should play:
+- Build it around one main action that's fun to do over and over.
+- For the big moment, use a button my child holds down. The scary part happens only while they hold it and stops the instant they let go. Any sound starts quiet and fades in.
+- Give them ways to make the scary thing silly, like hats, glasses, funny voices, or making it tiny.
+
+What it needs to do:
+- Work on a phone and an iPad, both upright and sideways, with nothing cut off.
+- Use big buttons that small fingers can hit. No typing or reading needed to play.
+- Keep one round to about 5 minutes.
+- Keep everything on our device. No accounts, no tracking, and nothing about my child sent anywhere.
+
+How it should end:
+- Ask "How did that feel?" with three faces: easy, wobbly, too much. Every answer is a good answer, and "too much" means we start smaller next time.
+- Give a reward that adds up each time we play, like a sky that fills with stars.
+- Show me, the grown-up, one small real-life step to try next.
+
+Before you give it to me, check your work:
+- STOP works at every moment, including in the middle of a sound or animation.
+- Nothing moves closer, gets louder or surprises my child unless they tapped for it.
+- Every button works, and my child can finish a round without help reading.
+- Tell me anything you couldn't check, so I can try it myself first.
+
+After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre></div></div></main>
+<footer><nav><a href="../#games">Games</a><a href="../request/">Ask us to make one</a><a href="../make/">Make your own</a><a href="../parents/">For parents</a><a href="../tools/bravery-check/">Bravery check</a><a href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<p>These are games, not therapy. If a fear has lasted months or is getting worse, talk to your pediatrician.</p></footer>
+</div><script>
+document.getElementById('copy').onclick=async e=>{const p=document.getElementById('prompt'),b=e.currentTarget;try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied!'}catch(_){const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, now copy'}setTimeout(()=>b.textContent='Copy the prompt',2000)};
+</script></body></html>

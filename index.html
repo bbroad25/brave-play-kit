@@ -1,255 +1,53 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brave Play Kit</title>
-<meta name="description" content="Small games for big fears. Turn the thing your kid is scared of into a silly game you play together.">
-<meta property="og:title" content="Brave Play Kit"><meta property="og:description" content="Small games for big fears, made by a dad and his 4-year-old."><meta property="og:image" content="https://brave-play-kit.vercel.app/img/tie-it-down.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#10183A">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--pink:#FF7AB6;--sky:#8FA8FF;--mint:#5FD39A;--line:#34407A}
-*{box-sizing:border-box}
-html{background:var(--night);overflow-x:hidden}
-body{margin:0;position:relative;color:var(--cream);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden;
-background:var(--night);}
-a{color:var(--sun);text-underline-offset:3px}a:hover{color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));position:relative}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;text-wrap:balance}
-h2{font-size:27px;line-height:1.12;letter-spacing:-.4px;margin:0}
-h3{font-size:20px;line-height:1.2;margin:0 0 4px}
-p{margin:0 0 14px}p:last-child{margin-bottom:0}
-.btn{display:inline-block;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:13px 22px;border-radius:12px;border:0;text-decoration:none;cursor:pointer}
-.btn:hover{background:#FFE39A;color:var(--night)}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}
-section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:14px;scroll-margin-top:8px}
-section>div{min-width:0}
-ol{margin:0;padding-left:1.35em}
-ol li{margin:0 0 9px;padding-left:5px;color:var(--soft)}ol li:last-child{margin-bottom:0}
-ol li::marker{font-weight:800;color:var(--cream)}ol b{color:var(--cream)}
-.note{font-size:15.5px;color:var(--dim)}
-pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.5;max-height:380px;overflow:auto;margin:16px 0 0}
-#copy{margin-top:16px}
-.formgrid{display:grid;gap:0 20px}
-form label{display:block;font-weight:700;margin:16px 0 0;font-size:16px}
-form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;padding:11px 13px;border-radius:10px;border:0;background:var(--cream);color:#1b1f33}
-form ::placeholder{color:#6b6f86}
-form .chk{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15.5px;color:var(--soft);margin-top:20px}form .chk input{margin-top:3px;width:22px;height:22px;flex:none;accent-color:var(--sun)}
-form .btn{margin-top:18px}
-#reqMsg{font-weight:700;color:var(--cream);margin-top:12px}
-footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
-@media (min-width:860px){
- .wrap{padding-top:24px}
- section{grid-template-columns:270px minmax(0,1fr);gap:44px;margin-top:52px;padding-top:34px}
- .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-/* top of the page */
-.sky{position:absolute;top:0;right:0;width:440px;max-width:100%;height:340px;pointer-events:none;overflow:hidden}
-.sky svg{position:absolute;right:0;top:0;transform:scale(.6);transform-origin:top right}
-nav{display:flex;justify-content:space-between;align-items:center;position:relative}
-.logo{background:var(--sun);color:var(--night);font:800 16px 'Bricolage Grotesque',sans-serif;padding:7px 14px;border-radius:999px;white-space:nowrap;border:3px solid var(--cream);text-decoration:none}
-.logo:hover{color:var(--night)}
-.links{display:flex;gap:clamp(12px,3.4vw,28px)}.links a{font-weight:800;font-size:clamp(14px,3.8vw,16px);white-space:nowrap}
-h1{font-size:clamp(46px,11vw,72px);line-height:.95;letter-spacing:-1.5px;margin:0;position:relative;text-wrap:wrap}
-h1 span{color:var(--sun)}
-.hero{display:grid;gap:32px;padding-top:72px;position:relative}
-.lead{font-size:19px;color:var(--soft);margin:20px 0 0;max-width:560px}
-.btns{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.btns .btn{display:block;text-align:center;padding:14px 18px;border-radius:16px;border:3px solid var(--cream);box-shadow:5px 5px 0 var(--pink);transition:transform .1s,box-shadow .1s}
-.btns .btn:hover{background:var(--sun);transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pink)}
-.btns .btn.dark{background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--sky)}
-.btns .btn.dark:hover{color:var(--cream);box-shadow:3px 3px 0 var(--sky)}
-.card{background:var(--deep);border:3px solid var(--cream);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--sun)}
-.ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
-.ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px;color:var(--cream);margin:0;padding:0}
-.dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-@media (min-width:760px){
- .sky svg{transform:none}
- .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px;padding-top:56px}
- .hero .card{margin-top:40px}
- .btns{flex-direction:row}.btns .btn{flex:1}
- .lead{font-size:20px}
-}
-@media (max-width:479px){.links a:last-child{display:none}.links{gap:18px}.sky svg{top:18px}}
-.under{margin:18px 0 0;font-size:15.5px;color:var(--dim)}
-section.full{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
-.games{display:grid;gap:34px}
-.games article{display:flex;flex-direction:column;align-items:flex-start}
-.pic{display:block;width:100%}.pic img{display:block;width:100%;height:auto;border-radius:14px}
-.games h3{font-size:23px;margin:16px 0 4px}.games p{color:var(--soft);margin:0 0 14px}.games .btn{margin-top:auto}
-details{margin-top:16px}summary{cursor:pointer;font-weight:800;color:var(--sun);padding:5px 0}details ol{margin-top:12px}
-.more{margin-top:14px}
-section,article{scroll-margin-top:12px}
-@media (min-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
-section h2+p,section h2+div{margin-top:8px}
-section.full{gap:12px!important}
-.formgrid label{margin-top:10px}.formgrid textarea,.formgrid input{margin-top:4px!important}.formgrid select{margin-top:4px!important}
-form .chk{margin-top:12px}form .btn{margin-top:14px}#reqMsg:empty{display:none}
-.more{margin-top:8px}details{margin-top:8px}
-@media (min-width:860px){
- .wrap{padding-bottom:28px}
- section{margin-top:32px;padding-top:26px}
- section.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
- section.side{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:44px}
- section.side form .formgrid:first-child label:nth-child(-n+2){margin-top:0}
- .formgrid{gap:0 14px}
- footer{margin-top:30px;padding-top:18px}
- #req .formgrid select,#req .formgrid input{height:48px}
-}
-@media (prefers-reduced-motion:reduce){.btns .btn{transition:none}}
-</style></head><body>
-<div class="wrap">
-<div class="sky" aria-hidden="true"><svg width="440" height="340" viewBox="0 0 440 340"><circle cx="340" cy="120" r="42" fill="#FFD66B"/><circle cx="360" cy="106" r="40" fill="#10183A"/><path d="M110 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FF7AB6"/><path d="M240 70 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#8FA8FF"/><circle cx="40" cy="160" r="2.5" fill="#F5EFD8"/><circle cx="200" cy="34" r="2" fill="#F5EFD8"/><circle cx="410" cy="230" r="2" fill="#F5EFD8"/><circle cx="280" cy="190" r="1.6" fill="#F5EFD8"/></svg></div>
-<nav><a class="logo" href="#">Brave Play Kit</a><div class="links"><a href="#games">Games</a><a href="parents/">For parents</a><a href="#story">Our story</a></div></nav>
-<div class="hero">
-<div>
-<h1>Small games for <span>big fears.</span></h1>
-<p class="lead">Turn the thing your kid is scared of into a silly game you play together, one tiny step at a time. They can repeat it, change it, or stop. Every choice counts.</p>
-<div class="btns"><a class="btn" href="#games">Try a free game</a><a class="btn dark" href="#request">Ask us to make one</a></div>
-<p class="under">Plays in your browser. Nothing to install.</p>
+<script>if(/^#(request|make)$/.test(location.hash))location.replace(location.hash.slice(1)+"/")</script>
+<meta name="description" content="Small games for big fears, made by a dad and his 4-year-old."><meta property="og:title" content="Brave Play Kit"><meta property="og:description" content="Small games for big fears, made by a dad and his 4-year-old."><meta property="og:image" content="https://brave-play-kit.vercel.app/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="wrap">
+<header><a href="./" aria-label="Brave Play Kit home"><img src="img/t-name.webp" alt="" width="309" height="61" style=""></a><nav><a href="./#games">Games</a><a href="parents/">For parents</a></nav></header>
+<main>
+<div class="hero"><div>
+<h1 aria-label="Small games for big fears."><img class="" src="img/w-small.webp" alt="" width="307" height="158" style="--w:307"><img class="" src="img/w-games.webp" alt="" width="362" height="158" style="--w:362"><img class="" src="img/w-for.webp" alt="" width="199" height="158" style="--w:199"><img class="" src="img/w-big.webp" alt="" width="186" height="161" style="--w:186"><img class="" src="img/w-fears.webp" alt="" width="353" height="161" style="--w:353"></h1>
+<p class="say">A dad and his 4-year-old made these. Your kid is the boss of the scary thing: they decide when it starts, how close it gets, and when they're done.</p>
 </div>
-<div class="card">
-<h2 style="font-size:26px;margin:0">The Brave Ladder</h2>
-<p class="note" style="color:var(--soft);margin:4px 0 0">Four small steps. Go in any order, and finish on any one.</p>
-<ol class="ladder">
-<li><span class="dot" style="background:var(--sun);transform:rotate(-6deg)">1</span>See it from far away</li>
-<li><span class="dot" style="background:var(--pink);transform:rotate(5deg)">2</span>Make it silly</li>
-<li><span class="dot" style="background:var(--sky);transform:rotate(-4deg)">3</span>Get a little closer</li>
-<li><span class="dot" style="background:var(--mint);transform:rotate(6deg)">4</span>Your kid picks what's next</li>
-</ol></div>
-</div>
+<div id="run"><p class="vh">A marble run with four ramps: see it from far away, make it silly, get a little closer, you pick what's next.</p>
+<span id="track" class="s " aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run.webp);"></span>
+<div id="mb"><span class="s face" aria-hidden="true" style="aspect-ratio:52/52;background-image:url(img/marble.webp);"></span><span class="s hat" aria-hidden="true" style="aspect-ratio:46/44;background-image:url(img/hat.webp);"></span></div>
+<span id="spi" class="s " aria-hidden="true" style="aspect-ratio:120/176;background-image:url(img/spider.webp);"></span><span id="bal" class="s " aria-hidden="true" style="aspect-ratio:154/268;background-image:url(img/ballerina.webp);"></span><span id="bur" class="s " aria-hidden="true" style="aspect-ratio:160/160;background-image:url(img/burst.webp);"></span>
+<button class="btn" id="go">Let go!</button></div></div>
 
-<section id="games" class="full">
-<h2>What's tricky for your kid?</h2>
-<div class="games">
-<article><a class="pic" href="games/tie-it-down/" tabindex="-1" aria-hidden="true"><img src="img/tie-it-down-card.jpg" width="1280" height="800" alt=""></a>
-<h3>Wind and big inflatables</h3><p>Pump up a decoration, rope it down, then choose when the wind starts.</p><a class="btn" href="games/tie-it-down/">Play Tie It Down</a></article>
-<article><a class="pic" href="templates/brave-ladder/" tabindex="-1" aria-hidden="true"><img src="img/brave-ladder.jpg" width="1280" height="800" alt=""></a>
-<h3>Dogs, the dark, the doctor and more</h3><p>Pick the worry, or type your own. A buddy lights lanterns along the path, and a party hat makes anything sillier.</p><a class="btn" href="templates/brave-ladder/">Play Brave Ladder</a></article>
-</div>
-<p class="note">Progress is saved in your browser. What your kid does in a game isn't sent to us.</p>
+<section class="games" id="games">
+<article><a href="games/tie-it-down/" tabindex="-1" aria-hidden="true"><span class="s " aria-hidden="true" style="aspect-ratio:440/334;background-image:url(img/game-wind.webp);"></span></a><h2><img class="" src="img/t-wind.webp" alt="Wind and big inflatables" width="513" height="61" style="--w:513"></h2><p>Pump it up, rope it down, then turn on the wind.</p><a class="btn b" href="games/tie-it-down/">Play Tie It Down</a></article>
+<article><a href="templates/brave-ladder/" tabindex="-1" aria-hidden="true"><span class="s " aria-hidden="true" style="aspect-ratio:440/334;background-image:url(img/game-dog.webp);"></span></a><h2><img class="" src="img/t-dog.webp" alt="Dogs, the dark, the doctor" width="572" height="61" style="--w:572"></h2><p>Or the vacuum, or thunder, or whatever it is at your house.</p><a class="btn b" href="templates/brave-ladder/">Play Brave Ladder</a></article>
 </section>
 
-<section class="pair">
-<div id="story"><h2>How it started</h2>
-<div><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p>
-<p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p>
-<p class="note">That's one family's story. Yours may go differently.</p></div></div>
-<div><h2>Playing it together</h2>
-<div><p>Sit next to them, and keep it to 5 to 15 minutes. Your kid chooses what to tap, how much to try, and when they're finished. Staying far away counts. So does asking to do the same bit nine times.</p>
-<p>If they laugh and want more, you're in a good spot. If they freeze or look away, go back to something easier or sillier.</p>
-<p><a href="parents/">Read the parent guide</a>, or use the <a href="tools/bravery-check/">bravery check</a> to jot down how they feel about the real thing over time.</p></div></div>
-</section>
+<section id="story"><h2 class="st"><img class="" src="img/t-story.webp" alt="How it started" width="319" height="61" style="--w:319"></h2>
+<div class="story">
+<div><span class="s " role="img" aria-label="A small girl looks worried beside a huge snowman in the wind." style="aspect-ratio:400/324;background-image:url(img/story-1.webp);"></span><p>She was scared of wind, and of the giant inflatables outside stores. For over a year.</p></div>
+<div><span class="s " role="img" aria-label="The girl presses a big red button. The snowman is tied down with rope." style="aspect-ratio:400/324;background-image:url(img/story-2.webp);"></span><p>So she and her dad made a game. She blows them up, ties them down, and turns on the wind herself.</p></div>
+<div><span class="s " role="img" aria-label="The girl and her dad wave at the snowman." style="aspect-ratio:400/324;background-image:url(img/story-3.webp);"></span><p>That night she said, "I'm not scared of squishy things." The next day she walked right up to every one.</p></div>
+</div><p class="end">That's one family's story. Yours may go differently.</p></section>
+</main>
+<footer><nav><a href="./#games">Games</a><a href="request/">Ask us to make one</a><a href="make/">Make your own</a><a href="parents/">For parents</a><a href="tools/bravery-check/">Bravery check</a><a href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<p>These are games, not therapy. If a fear has lasted months or is getting worse, talk to your pediatrician.</p></footer>
+</div><script>
 
-<section id="request" class="side">
-<div><h2>Want a game for your kid?</h2>
-<p>Tell us one tricky moment and something your child loves. If we can build it, we'll email you a link to a playable game and a short guide for playing it together. <b>Free during the pilot.</b></p>
-<p class="note">We build these by hand, so we can't promise every request becomes a game.</p>
-<p class="note">Your answers reach us through a form service called Formspree. We use them only to build your game and follow up.</p></div>
-<div>
-<form id="req"><div class="formgrid">
-<label>Your email<input type="email" name="email" required autocomplete="email"></label>
-<label>Child's age<select name="age" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-<label>What's the tricky moment?<textarea name="fear" rows="2" required placeholder="e.g. a dog walks toward us on the sidewalk"></textarea></label>
-<label>What do they love?<textarea name="loves" rows="2" required placeholder="e.g. unicorns, trucks, the color green, pasta"></textarea></label>
-</div>
-<details class="more"><summary>Add more (optional)</summary><div class="formgrid">
-<label>What do they do when they're scared?<textarea name="reaction" rows="2" placeholder="e.g. freezes, cries, hides behind me"></textarea></label>
-<label>What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
-<label>They'll play on<select name="device"><option value="">Choose</option><option>Phone</option><option>iPad or tablet</option><option>Either</option></select></label>
-</div></details>
-<label class="chk"><input type="checkbox" name="ok" required> I didn't include my child's name, photos or anything identifying, and I understand this is a playful tool, not therapy.</label>
-<button class="btn" type="submit">Send my request</button>
-<p id="reqMsg" class="note" role="status"></p>
-</form>
-</div>
-</section>
+const R=[[22, 150, 352, 198], [418, 268, 88, 316], [22, 386, 352, 434], [418, 504, 96, 552]],W=440,r=24,$=i=>document.getElementById(i),mb=$('mb'),go=$('go');let AC,x,y,a,raf;
+function put(){const k=$('run').clientWidth/W;mb.style.transform=`translate(${(x-26)*k}px,${(y-26)*k}px)`;mb.firstElementChild.style.transform=`rotate(${a}rad)`}
+function reset(){x=45;y=117;a=0;mb.classList.remove('hatted');put()}
+function note(f,t=0,v=.16){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';if(AC.state!=='running')AC.resume();const n=AC.currentTime+t,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.5);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.55)}catch(e){}}
+function kick(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
+function drop(){reset();go.disabled=true;kick($('spi'),'sw');note(392);let vx=0,vy=0,i=0,on=false,last=performance.now(),hit=-1;const g=1500;
+ const surf=(q,px)=>q[1]+(q[3]-q[1])*(px-q[0])/(q[2]-q[0])-r;
+ (function f(now){let dt=Math.min(.034,(now-last)/1000);last=now;for(let s=0;s<4;s++){const h=dt/4,q=R[i];
+  if(q){const d=Math.sign(q[2]-q[0]),lo=Math.min(q[0],q[2])-8,hi=Math.max(q[0],q[2])+4,sl=Math.abs((q[3]-q[1])/(q[2]-q[0]));
+   if(on){vx+=d*g*sl*.95*h;x+=vx*h;y=surf(q,x);if((q[2]-x)*d<0){on=false;vy=Math.abs(vx)*sl;i++}}
+   else{vy+=g*h;x+=vx*h;y+=vy*h;if(x>416){x=416;vx*=-.25}if(x<24){x=24;vx*=-.25}
+    if(x>lo&&x<hi&&y>=surf(q,x)){y=surf(q,x);if(vy>130){vy*=-.28}else{on=true;vy=0}if(hit<i){hit=i;note([523,587,659,784][i]);if(i===1)mb.classList.add('hatted')}}}}
+  else{vy+=g*h;x+=vx*h;y+=vy*h;if(x<44){x=44;vx*=-.2}if(x>72){x=72;vx*=-.2}if(y>=676){y=676;x=58;a=0;put();end();return}}
+  a+=vx*h/19}put();raf=requestAnimationFrame(f)})(last)}
+function end(){[523,659,784,1047].forEach((n,i)=>note(n,i*.1));kick($('bur'),'on');kick($('bal'),'tw');go.textContent='Again!';go.disabled=false}
+go.onclick=drop;reset();addEventListener('resize',put);
 
-<section id="make" class="side">
-<div><h2>Make your own</h2>
-<p>No coding. You fill in a few blanks and an AI builds the game.</p>
-<p class="note">Whatever you paste is shared with that AI service, so use a nickname.</p></div>
-<div>
-<ol><li>Copy the prompt and fill in Part 1. Leave Part 2 alone.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
-<button class="btn" id="copy">Copy the prompt</button>
-<details><summary>See the prompt</summary><pre id="prompt">Please build a simple game I can play with my child on a phone or iPad.
-
-=== PART 1: FILL THIS IN ===
-
-About my child:
-- Name: [a nickname is fine]
-- Age: [age]. Reading level: [can't read yet / early reader / reads well]
-- They love: [shows, animals, colors, foods, toys, places]
-
-The fear (or challenge):
-- What scares them: [e.g. dogs licking them, wind knocking things over, the doctor, the dark, loud toilets]
-- What exactly happens when they get scared: [e.g. they freeze, cry, hide behind me]
-- The real-life moment I'd like them to handle: [e.g. saying hi to Grandma's dog]
-- Real people, pets or places to include: [e.g. Grandma's chocolate lab]
-
-=== PART 2: LEAVE THIS PART AS IT IS ===
-
-Game rules, please follow all of them:
-1. My child is always in charge. Nothing scary happens until they tap for it.
-2. Add a big, always-visible STOP or WAIT button that instantly pauses or calms everything.
-3. Let my child be the one who causes the scary moment (they press the button that makes it happen).
-4. Offer small brave steps from easy and far to close and brave, in any order. Praise every step, including the easiest one. Never shame stopping.
-5. Keep it silly and friendly. Nothing is mean or truly scary.
-6. Use their favorite things to make it theirs.
-7. Reward bravery with stars, stickers or a collection.
-8. Speak every instruction out loud if my child can't read yet, and use big buttons.
-
-How it should play:
-- Build it around one main action that's fun to do over and over.
-- For the big moment, use a button my child holds down. The scary part happens only while they hold it and stops the instant they let go. Any sound starts quiet and fades in.
-- Give them ways to make the scary thing silly, like hats, glasses, funny voices, or making it tiny.
-
-What it needs to do:
-- Work on a phone and an iPad, both upright and sideways, with nothing cut off.
-- Use big buttons that small fingers can hit. No typing or reading needed to play.
-- Keep one round to about 5 minutes.
-- Keep everything on our device. No accounts, no tracking, and nothing about my child sent anywhere.
-
-How it should end:
-- Ask "How did that feel?" with three faces: easy, wobbly, too much. Every answer is a good answer, and "too much" means we start smaller next time.
-- Give a reward that adds up each time we play, like a sky that fills with stars.
-- Show me, the grown-up, one small real-life step to try next.
-
-Before you give it to me, check your work:
-- STOP works at every moment, including in the middle of a sound or animation.
-- Nothing moves closer, gets louder or surprises my child unless they tapped for it.
-- Every button works, and my child can finish a round without help reading.
-- Tell me anything you couldn't check, so I can try it myself first.
-
-After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre></details>
-<details><summary>The 8 rules we build by</summary><ol>
-<li><b>The child is in charge.</b> Nothing scary happens until they tap for it.</li>
-<li><b>There's always an easy way to stop.</b> If something scary can keep going, a big STOP button ends it right away.</li>
-<li><b>The child causes the scary moment.</b> It feels different when you're the one pressing the button.</li>
-<li><b>Small steps, any order.</b> Praise every one, even the easiest.</li>
-<li><b>Make it silly.</b> A party hat can make a tricky thing easier to look at.</li>
-<li><b>Make it theirs.</b> Their pets, places and favorite things.</li>
-<li><b>Reward trying, not finishing.</b> Stars, stickers, a collection.</li>
-<li><b>Bridge to real life.</b> Play together, then let them choose how close to go.</li>
-</ol></details>
-</div>
-</section>
-
-<section class="full">
-<h2>When to see a professional</h2>
-<div><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p></div>
-</section>
-<footer>Made by a dad and his 4-year-old. <a href="parents/">Parent guide</a>, <a href="parents/#privacy">privacy</a>, <a href="parents/#feedback">feedback</a>. Open source on <a href="https://github.com/bbroad25/brave-play-kit">GitHub</a>: code MIT, guides CC BY 4.0.</footer>
-</div>
-<script>
-/* ---- Request form settings: fill in ONE of these before launch ----
-   REQUEST_ENDPOINT: a form service URL that accepts POSTs, e.g. https://formspree.io/f/XXXXXXX (free tier)
-   REQUEST_EMAIL: fallback, opens the parent's email app with their answers filled in */
-const REQUEST_ENDPOINT='https://formspree.io/f/mnpvodod';
-const REQUEST_EMAIL='';
-document.getElementById('req').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=document.getElementById('reqMsg'),d=Object.fromEntries([...new FormData(f).entries()].filter(([,v])=>v!==''));
- const ok=()=>{f.reset();msg.textContent='Thank you! We got your request and will email you.'};
- if(REQUEST_ENDPOINT){try{const r=await fetch(REQUEST_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.assign({_subject:'Brave Play game request'},d))});if(r.ok)return ok();throw 0}catch(_){msg.textContent='Sorry, that did not send. Please try again in a minute.';return}}
- if(REQUEST_EMAIL){const body=Object.entries(d).filter(([k])=>k!=='ok').map(([k,v])=>k+': '+v).join('\n');location.href='mailto:'+REQUEST_EMAIL+'?subject='+encodeURIComponent('Brave Play game request')+'&body='+encodeURIComponent(body);msg.textContent='Your email app should open with your answers. Just press send.';return}
- msg.textContent='Requests are not open yet. Check back soon!'});
-</script>
-<script>document.getElementById('copy').onclick=async e=>{const t=document.getElementById('prompt').textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied!'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);e.target.textContent='Selected, now copy'}setTimeout(()=>e.target.textContent='Copy the prompt',2000)}</script>
-</body></html>
+</script></body></html>

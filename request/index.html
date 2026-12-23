@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ask us to make one: Brave Play Kit</title>
+<meta name="description" content="Tell us one tricky moment and something your child loves. We build custom games by hand, free during the pilot."><meta property="og:title" content="Ask us to make one: Brave Play Kit"><meta property="og:description" content="Tell us one tricky moment and something your child loves. We build custom games by hand, free during the pilot."><meta property="og:image" content="https://brave-play-kit.vercel.app/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><a href="../" aria-label="Brave Play Kit home"><img src="../img/t-name.webp" alt="" width="309" height="61" style=""></a><nav><a href="../#games">Games</a><a href="../parents/">For parents</a></nav></header>
+<main><div class="two" style="margin-top:18px"><div><h1 aria-label="Ask us to make one"><img src="../img/t-request.webp" alt="" width="641" height="93" style="width:min(100%,641px)"></h1>
+<p style="font-size:20px;margin:4px 0 12px">Tell us one tricky moment and something your child loves. If we can build it, we'll email you a link to a playable game and a short guide for playing it together.</p><span class="s " aria-hidden="true" style="aspect-ratio:450/262;background-image:url(../img/p-request.webp);max-width:430px"></span>
+<p style="margin-top:14px"><b>Free during the pilot.</b> We build these by hand, so we can't promise every request becomes a game.</p>
+<p class="small" style="margin-top:10px">Your answers reach us through a form service called Formspree. We use them only to build your game and follow up.</p></div>
+<div><form id="req"><div class="f2"><label>Your email<input type="email" name="email" required autocomplete="email"></label>
+<label>Child's age<select name="age" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></div>
+<label>What's the tricky moment?<textarea name="fear" rows="2" required placeholder="e.g. a dog walks toward us on the sidewalk"></textarea></label>
+<label>What do they love?<textarea name="loves" rows="2" required placeholder="e.g. unicorns, trucks, the color green, pasta"></textarea></label>
+<details><summary>Add more (optional)</summary><label style="margin-top:0">What do they do when they're scared?<textarea name="reaction" rows="2" placeholder="e.g. freezes, cries, hides behind me"></textarea></label>
+<label>What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
+<label>They'll play on<select name="device"><option value="">Choose</option><option>Phone</option><option>iPad or tablet</option><option>Either</option></select></label></details>
+<label class="chk"><input type="checkbox" name="agreed" required> <span>I didn't include my child's name, photos or anything identifying, and I understand this is a playful tool, not therapy.</span></label>
+<button class="btn" type="submit">Send my request</button><p class="msg" role="status"></p></form>
+<div id="ty" hidden><img src="../img/t-thanks.webp" alt="Thank you!" width="360" height="93" style="width:min(100%,340px)"><p style="font-size:20px">We got your request and will email you.</p><span class="s " aria-hidden="true" style="aspect-ratio:154/268;background-image:url(../img/ballerina.webp);width:150px;margin-top:14px"></span></div></div></div></main>
+<footer><nav><a href="../#games">Games</a><a href="../request/">Ask us to make one</a><a href="../make/">Make your own</a><a href="../parents/">For parents</a><a href="../tools/bravery-check/">Bravery check</a><a href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<p>These are games, not therapy. If a fear has lasted months or is getting worse, talk to your pediatrician.</p></footer>
+</div><script>
+async function sendForm(f,subject,msg,done){msg.textContent='Sending...';const d=Object.assign({_subject:subject},Object.fromEntries([...new FormData(f).entries()].filter(([,v])=>v!=='')));if(d.agreed)d.agreed='yes';
+ try{const r=await fetch('https://formspree.io/f/mnpvodod',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;f.reset();msg.textContent=done}catch(_){msg.textContent='Sorry, that did not send. Please try again in a minute.'}}
+{const f=document.getElementById('req'),m=f.querySelector('.msg');f.onsubmit=async e=>{e.preventDefault();await sendForm(f,'Brave Play game request',m,'ok');if(m.textContent==='ok'){m.textContent='';f.hidden=true;const t=document.getElementById('ty');t.hidden=false;t.scrollIntoView({block:'center'})}}}
+</script></body></html>
