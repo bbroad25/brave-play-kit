@@ -1,48 +1,99 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brave Play Kit</title>
-<meta name="description" content="Make a little game that helps your kid feel brave.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<meta name="description" content="Small games for big fears. Turn the thing your kid is scared of into a silly game you play together.">
+<meta name="theme-color" content="#10183A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff8ee;--ink:#3a2a20;--accent:#ff7a5c;--mint:#5fc9a8;--card:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:32px max(18px,env(safe-area-inset-left))}
-h1,h2{font-family:Fredoka,system-ui,sans-serif;line-height:1.15}h1{font-size:clamp(40px,9vw,64px);margin:12px 0}h1 span{color:var(--accent)}
-h2{font-size:30px;margin:48px 0 12px}
-.lead{font-size:21px}
-.btn{display:inline-block;background:var(--accent);color:#fff;font-family:Fredoka;font-size:20px;padding:12px 22px;border-radius:16px;text-decoration:none;box-shadow:0 5px 0 #d4583c;margin:6px 8px 6px 0}
-.btn.alt{background:var(--mint);box-shadow:0 5px 0 #3fa686}
-.card{background:var(--card);border-radius:20px;padding:20px 22px;box-shadow:0 6px 24px rgba(80,50,20,.08);margin:16px 0}
-ol li{margin:8px 0}
-pre{white-space:pre-wrap;background:#2e2a3a;color:#f6f0ff;border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
-.note{font-size:15px;opacity:.8}
-form label{display:block;font-weight:700;margin:14px 0 4px}
-form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:10px 12px;border-radius:12px;border:2px solid #ead9c4;background:#fffdf9}
-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}form .chk input{margin-top:6px;width:20px;height:20px;flex:none}
-</style></head><body><div class="wrap">
-<div style="font-size:56px">🎈</div>
-<h1>Brave Play <span>Kit</span></h1>
-<p class="lead">Make a little game that helps your kid feel brave, built around their own fear, their own pets and places, and their favorite things.</p>
-<a class="btn" href="#make">Make one yourself</a><a class="btn" href="#request" style="background:#7a6ad8;box-shadow:0 5px 0 #5a4ab0">Ask us to make one</a><a class="btn alt" href="https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG">Play Tie It Down</a>
+:root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--pink:#FF7AB6;--sky:#8FA8FF;--mint:#5FD39A;--line:#4A5690}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--cream);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--sun)}a:hover{color:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right)) 48px max(20px,env(safe-area-inset-left));position:relative}
+.sky{position:absolute;inset:0 0 auto 0;height:360px;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;right:0;top:0}
+nav{display:flex;justify-content:space-between;align-items:center;position:relative}
+.logo{background:var(--sun);color:var(--night);font:800 16px 'Bricolage Grotesque',sans-serif;padding:7px 14px;border-radius:999px;border:3px solid var(--cream);text-decoration:none}
+nav a.gh{font-weight:800;font-size:15px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.5px}
+h1{font-size:clamp(48px,12vw,76px);line-height:.95;letter-spacing:-1.5px;margin:96px 0 0;max-width:640px;position:relative}
+h1 span{color:var(--sun)}
+h2{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:56px 0 14px}
+.lead{font-size:19px;color:var(--soft);margin:20px 0 0;max-width:560px}
+.btns{display:flex;flex-direction:column;gap:16px;margin-top:28px;max-width:420px}
+.btn{display:block;text-align:center;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:14px 18px;border-radius:16px;border:3px solid var(--cream);box-shadow:5px 5px 0 var(--pink);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:hover{color:var(--night);transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pink)}
+.btn.dark{background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--sky)}
+.btn.dark:hover{box-shadow:3px 3px 0 var(--sky)}
+.btn.inline{display:inline-block;margin-top:6px}
+.card{background:var(--deep);border:3px solid var(--cream);border-radius:22px;padding:22px 24px;box-shadow:6px 6px 0 var(--sun);margin:16px 0}
+.card.dash{background:none;border:2px dashed var(--line);box-shadow:none}
+.card.sunny{background:var(--sun);color:var(--night);box-shadow:6px 6px 0 var(--pink)}
+.card.sunny a{color:var(--night)}
+.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.note{font-size:15px;color:var(--dim)}
+.card.sunny .note{color:#3a4168}
+.ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px}
+.dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 20px}
+.stk{color:var(--night);border:3px solid var(--cream);border-radius:14px;padding:10px 15px;font-weight:800;font-size:16px}
+.rules{padding-left:0;list-style:none;counter-reset:r;margin:0}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:4px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.rules li::before{content:counter(r);font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--sun)}
+.rules b{color:var(--cream)}.rules li{color:var(--soft)}
+.steps{padding-left:22px;color:var(--soft)}.steps li{margin:6px 0}
+pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border:2px solid var(--line);border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
+form label{display:block;font-weight:800;margin:16px 0 4px;font-size:16px}
+form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:3px solid var(--night);background:#fff;color:#1b1f33}
+form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}form .chk input{margin-top:5px;width:22px;height:22px;flex:none;accent-color:var(--night)}
+form .btn{width:100%;margin-top:18px;background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--pink)}
+#reqMsg{font-weight:700;color:var(--night)}
+footer{margin-top:48px;font-size:14px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style></head><body>
+<div class="sky" aria-hidden="true"><svg width="440" height="340" viewBox="0 0 440 340"><circle cx="340" cy="120" r="42" fill="#FFD66B"/><circle cx="360" cy="106" r="40" fill="#10183A"/><path d="M110 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FF7AB6"/><path d="M240 70 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#8FA8FF"/><circle cx="40" cy="160" r="2.5" fill="#F5EFD8"/><circle cx="200" cy="34" r="2" fill="#F5EFD8"/><circle cx="410" cy="230" r="2" fill="#F5EFD8"/><circle cx="280" cy="190" r="1.6" fill="#F5EFD8"/></svg></div>
+<div class="wrap">
+<nav><a class="logo" href="#">Brave Play Kit</a><a class="gh" href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<h1>Small games for <span>big fears.</span></h1>
+<p class="lead">Turn the thing your kid is scared of into a silly game you play together, one tiny step at a time. STOP always works.</p>
+<div class="btns"><a class="btn" href="#make">Make one yourself</a><a class="btn dark" href="#request">Ask us to make one</a></div>
+
+<h2>The Brave Ladder</h2>
+<div class="card"><p class="note" style="color:var(--soft)">Every game climbs the same way. Your kid picks each step.</p>
+<ol class="ladder">
+<li><span class="dot" style="background:var(--sun);transform:rotate(-6deg)">1</span>See it from far away</li>
+<li><span class="dot" style="background:var(--pink);transform:rotate(5deg)">2</span>Make it silly</li>
+<li><span class="dot" style="background:var(--sky);transform:rotate(-4deg)">3</span>Get a little closer</li>
+<li><span class="dot" style="background:var(--mint);transform:rotate(6deg)">4</span>The big brave moment</li>
+</ol></div>
 
 <h2>How it started</h2>
-<div class="card"><p>A 4-year-old was scared of wind and inflatable holiday decorations for over a year. Her dad used Claude to build <b>Tie It Down</b>: she blows up inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay safe.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p></div>
+<div class="card dash"><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p><a class="btn dark inline" href="https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG">Play Tie It Down</a></div>
 
-<h2>The 8 rules</h2>
-<ol>
-<li><b>The child is in charge.</b> Nothing scary happens until they tap for it.</li>
-<li><b>A big stop button, always.</b> It works instantly, every time.</li>
-<li><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</li>
-<li><b>Small brave steps, any order.</b> Praise every rung, even the easiest.</li>
-<li><b>Make it silly and safe.</b> Laughter and fear don't fit in the same moment.</li>
-<li><b>Make it theirs.</b> Their pets, places and favorite things.</li>
-<li><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</li>
-<li><b>Bridge to real life.</b> Play together, then let them choose how close to go.</li>
+<h2>The rules</h2>
+<div class="stickers" aria-hidden="true">
+<span class="stk" style="background:var(--sky);transform:rotate(-3deg)">Kid is the boss</span>
+<span class="stk" style="background:var(--pink);transform:rotate(2deg)">STOP always works</span>
+<span class="stk" style="background:var(--sun);transform:rotate(-1deg)">Silly beats scary</span>
+<span class="stk" style="background:var(--mint);transform:rotate(3deg)">Tiny steps win</span>
+<span class="stk" style="background:var(--night);color:var(--cream);transform:rotate(-2deg)">Play it together</span>
+</div>
+<ol class="rules">
+<li><span><b>The child is in charge.</b> Nothing scary happens until they tap for it.</span></li>
+<li><span><b>A big stop button, always.</b> It works instantly, every time.</span></li>
+<li><span><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</span></li>
+<li><span><b>Small brave steps, any order.</b> Praise every rung, even the easiest.</span></li>
+<li><span><b>Make it silly and safe.</b> Laughter and fear don't fit in the same moment.</span></li>
+<li><span><b>Make it theirs.</b> Their pets, places and favorite things.</span></li>
+<li><span><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</span></li>
+<li><span><b>Bridge to real life.</b> Play together, then let them choose how close to go.</span></li>
 </ol>
 
 <h2 id="make">Make one in 5 minutes</h2>
-<ol><li>Copy the prompt below and fill in the brackets.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
-<button class="btn" id="copy">Copy the prompt</button>
+<ol class="steps"><li>Copy the prompt below and fill in the brackets.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
+<button class="btn inline" id="copy">Copy the prompt</button>
 <pre id="prompt">Please build a simple game I can play with my child on a phone or iPad.
 
 About my child:
@@ -69,13 +120,13 @@ Game rules, please follow all of them:
 After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre>
 
 <h2>No AI? Start from a template</h2>
-<div class="card"><p><b>Brave Ladder</b> is a ready-made game that follows all 8 rules. Change the scary thing, the brave steps and the stickers, and it's yours.</p><a class="btn alt" href="templates/brave-ladder/">Try Brave Ladder</a></div>
+<div class="card"><p><b>Brave Ladder</b> is a ready-made game that follows all 8 rules. Change the scary thing, the brave steps and the stickers, and it's yours.</p><a class="btn inline" href="templates/brave-ladder/">Try Brave Ladder</a></div>
 
 <h2>Is it helping?</h2>
-<div class="card"><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn alt" href="tools/bravery-check/">Open the bravery check</a></div>
+<div class="card"><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn inline" href="tools/bravery-check/">Open the bravery check</a></div>
 
 <h2 id="request">Want us to make one for you?</h2>
-<div class="card"><p>Tell us about your child's fear and what they love. We'll build a custom game by hand and email you a link that opens on a phone or iPad, plus a one-page guide to playing it together. Free while we're testing this out.</p>
+<div class="card sunny"><p>Tell us about your child's fear and what they love. We'll build a custom game by hand and email you a link that opens on a phone or iPad, plus a one-page guide to playing it together. Free while we're testing this out.</p>
 <form id="req">
 <label>Your email (to send the game)<input type="email" name="email" required autocomplete="email"></label>
 <label>Child's age<select name="age" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
@@ -89,8 +140,8 @@ After the first version, I'll tell you how my child reacted and we'll adjust it 
 <p id="reqMsg" class="note" role="status"></p>
 </form></div>
 <h2>When to see a professional</h2>
-<div class="card"><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p><p class="note">Sharing your story? Leave out names and photos. <a href="CONTRIBUTING.md">How to share</a> · <a href="guides/parent-guide.md">Parent guide</a> · <a href="guides/safety.md">Safety</a> · <a href="guides/privacy.md">Privacy</a></p></div>
-<p class="note" style="margin-top:40px">Open source. Code MIT, guides CC BY 4.0.</p>
+<div class="card dash"><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p><p class="note">Sharing your story? Leave out names and photos. <a href="CONTRIBUTING.md">How to share</a> · <a href="guides/parent-guide.md">Parent guide</a> · <a href="guides/safety.md">Safety</a> · <a href="guides/privacy.md">Privacy</a></p></div>
+<footer>Open source. Code MIT, guides CC BY 4.0. Made by a dad and his 4-year-old.</footer>
 </div>
 <script>
 /* ---- Request form settings: fill in ONE of these before launch ----
