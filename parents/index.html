@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For parents: Brave Play Kit</title>
+<meta name="description" content="How to play together, what gets saved, and when to ask a professional.">
+<meta name="theme-color" content="#10183A">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--pink:#FF7AB6;--sky:#8FA8FF;--mint:#5FD39A;--line:#34407A}
+*{box-sizing:border-box}
+html{background:var(--night);overflow-x:hidden}
+body{margin:0;position:relative;color:var(--cream);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden;
+background:var(--night);}
+a{color:var(--sun);text-underline-offset:3px}a:hover{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));position:relative}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;text-wrap:balance}
+h2{font-size:27px;line-height:1.12;letter-spacing:-.4px;margin:0}
+h3{font-size:20px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+.btn{display:inline-block;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:13px 22px;border-radius:12px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFE39A;color:var(--night)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}
+section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:14px;scroll-margin-top:8px}
+section>div{min-width:0}
+ol{margin:0;padding-left:1.35em}
+ol li{margin:0 0 9px;padding-left:5px;color:var(--soft)}ol li:last-child{margin-bottom:0}
+ol li::marker{font-weight:800;color:var(--cream)}ol b{color:var(--cream)}
+.note{font-size:15.5px;color:var(--dim)}
+pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.5;max-height:380px;overflow:auto;margin:16px 0 0}
+#copy{margin-top:16px}
+.formgrid{display:grid;gap:0 20px}
+form label{display:block;font-weight:700;margin:16px 0 0;font-size:16px}
+form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;padding:11px 13px;border-radius:10px;border:0;background:var(--cream);color:#1b1f33}
+form ::placeholder{color:#6b6f86}
+form .chk{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15.5px;color:var(--soft);margin-top:20px}form .chk input{margin-top:3px;width:22px;height:22px;flex:none;accent-color:var(--sun)}
+form .btn{margin-top:18px}
+#reqMsg{font-weight:700;color:var(--cream);margin-top:12px}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+@media (min-width:860px){
+ .wrap{padding-top:24px}
+ section{grid-template-columns:270px minmax(0,1fr);gap:44px;margin-top:52px;padding-top:34px}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* top of the page */
+.sky{position:absolute;top:0;right:0;width:440px;max-width:100%;height:340px;pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;right:0;top:0;transform:scale(.6);transform-origin:top right}
+nav{display:flex;justify-content:space-between;align-items:center;position:relative}
+.logo{background:var(--sun);color:var(--night);font:800 16px 'Bricolage Grotesque',sans-serif;padding:7px 14px;border-radius:999px;white-space:nowrap;border:3px solid var(--cream);text-decoration:none}
+.logo:hover{color:var(--night)}
+.links{display:flex;gap:clamp(12px,3.4vw,28px)}.links a{font-weight:800;font-size:clamp(14px,3.8vw,16px);white-space:nowrap}
+h1{font-size:clamp(46px,11vw,72px);line-height:.95;letter-spacing:-1.5px;margin:0;position:relative;text-wrap:wrap}
+h1 span{color:var(--sun)}
+.hero{display:grid;gap:32px;padding-top:72px;position:relative}
+.lead{font-size:19px;color:var(--soft);margin:20px 0 0;max-width:560px}
+.btns{display:flex;flex-direction:column;gap:14px;margin-top:24px}
+.btns .btn{display:block;text-align:center;padding:14px 18px;border-radius:16px;border:3px solid var(--cream);box-shadow:5px 5px 0 var(--pink);transition:transform .1s,box-shadow .1s}
+.btns .btn:hover{background:var(--sun);transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pink)}
+.btns .btn.dark{background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--sky)}
+.btns .btn.dark:hover{color:var(--cream);box-shadow:3px 3px 0 var(--sky)}
+.card{background:var(--deep);border:3px solid var(--cream);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--sun)}
+.ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px;color:var(--cream);margin:0;padding:0}
+.dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+@media (min-width:760px){
+ .sky svg{transform:none}
+ .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px;padding-top:56px}
+ .hero .card{margin-top:40px}
+ .btns{flex-direction:row}.btns .btn{flex:1}
+ .lead{font-size:20px}
+}
+@media (max-width:479px){.links a:last-child{display:none}.links{gap:18px}.sky svg{top:18px}}
+.under{margin:18px 0 0;font-size:15.5px;color:var(--dim)}
+section.full{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+.games{display:grid;gap:34px}
+.games article{display:flex;flex-direction:column;align-items:flex-start}
+.pic{display:block;width:100%}.pic img{display:block;width:100%;height:auto;border-radius:14px}
+.games h3{font-size:23px;margin:16px 0 4px}.games p{color:var(--soft);margin:0 0 14px}.games .btn{margin-top:auto}
+details{margin-top:16px}summary{cursor:pointer;font-weight:800;color:var(--sun);padding:5px 0}details ol{margin-top:12px}
+.more{margin-top:14px}
+section,article{scroll-margin-top:12px}
+@media (min-width:760px){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}
+@media (prefers-reduced-motion:reduce){.btns .btn{transition:none}}
+ul{margin:0;padding-left:1.2em}ul li{margin:0 0 9px;color:var(--soft)}ul b{color:var(--cream)}.wrap>h1{font-size:clamp(42px,9vw,60px);margin-top:44px}</style></head><body>
+<div class="wrap">
+<nav><a class="logo" href="../">Brave Play Kit</a><div class="links"><a href="../#games">Games</a><a href="./" aria-current="page">For parents</a><a href="../#story">Our story</a></div></nav>
+<h1>For parents</h1>
+<p class="lead">What to know before you hand over the phone.</p>
+
+<section><h2>Before you play</h2>
+<ul>
+<li><b>Ages.</b> Both games are made for kids around 4. Older kids can play too, but may find them young.</li>
+<li><b>Reading.</b> Not needed. Brave Ladder talks. Tie It Down shows a few short messages you can read out.</li>
+<li><b>You.</b> Stay alongside, especially the first time.</li>
+<li><b>Time.</b> 5 to 15 minutes is plenty.</li>
+<li><b>Devices.</b> Made for phones and tablets, and they open in a computer browser too. We haven't tried every device, so <a href="#feedback">tell us</a> if something's off.</li>
+</ul></section>
+
+<section><h2>While you play</h2>
+<ul>
+<li><b>Say what you see.</b> "You made the wind go! The snowman is okay!"</li>
+<li><b>Watch their body.</b> Leaning in, laughing and replaying mean the step is right. Freezing, looking away or pushing the device away mean it's too big. Go back one, or make it sillier.</li>
+<li><b>Let them finish early.</b> Never push for the next step.</li>
+<li><b>Stop if it backfires.</b> If they seem more scared afterward, comfort them and try something much easier another day, or not at all.</li>
+</ul></section>
+
+<section><h2>Things worth noticing</h2>
+<div><ul>
+<li>They asked to play again.</li>
+<li>They looked at something they usually avoid.</li>
+<li>They told you what felt uncomfortable.</li>
+<li>They decided they were done.</li>
+<li>They talked about the game near the real thing.</li>
+</ul><p style="margin-top:14px">The <a href="../tools/bravery-check/">bravery check</a> helps you keep track. It stays on your device.</p></div></section>
+
+<section><h2>In real life</h2>
+<div><p>Talk about the game when you're near the real thing, and let your child choose how close to go. Crossing the street to get more space is a fine choice.</p></div></section>
+
+<section id="privacy"><h2>What happens to your information</h2>
+<ul>
+<li><b>Playing a game.</b> Stickers, settings and a nickname, if you type one, are saved in your browser. They aren't sent to us. We don't use accounts, ads or analytics. The pages load their fonts from Google and are hosted by Vercel, so those companies receive basic connection details, like any website.</li>
+<li><b>Making your own.</b> Whatever you paste into Claude or another AI is shared with that service. Use a nickname.</li>
+<li><b>Requesting a game.</b> Your email and answers reach us through a form service called Formspree. We use them only to build your game and follow up. Please leave out names and photos.</li>
+</ul></section>
+
+<section><h2>When to see a professional</h2>
+<div><p>These games are play, not therapy or medical advice. Talk to your pediatrician, who can refer you to a child psychologist, if any of these are true:</p>
+<ul>
+<li>The fear has lasted several months and isn't easing.</li>
+<li>It keeps your child from normal things like school, sleep, playdates or doctor visits.</li>
+<li>It causes panic: shaking, trouble breathing, screaming, or meltdowns that are hard to recover from.</li>
+<li>It's spreading to new things or getting worse.</li>
+<li>Your child talks about it constantly, or you notice changes in eating, sleep or mood.</li>
+<li>Your gut tells you something more is going on.</li>
+</ul></div></section>
+
+<section id="feedback"><h2>Tell us how it went</h2>
+<div><p>What did they love? What did they skip? Did something break? Leave out names, please.</p>
+<form id="fb"><label>Your note<textarea name="feedback" rows="4" required></textarea></label>
+<label>Your email, if you'd like a reply<input type="email" name="email" autocomplete="email"></label>
+<button class="btn" type="submit">Send</button><p id="reqMsg" role="status"></p></form></div></section>
+<footer><a href="../">Back to the games</a></footer>
+</div>
+<script>
+document.getElementById('fb').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('reqMsg');m.textContent='Sending...';
+ try{const r=await fetch('https://formspree.io/f/mnpvodod',{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.assign({_subject:'Brave Play feedback'},Object.fromEntries([...new FormData(f).entries()].filter(([,v])=>v!==''))))});if(!r.ok)throw 0;f.reset();m.textContent='Thank you! That helps.'}catch(_){m.textContent='Sorry, that did not send. Please try again in a minute.'}});
+</script></body></html>

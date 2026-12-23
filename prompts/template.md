@@ -8,7 +8,7 @@ Please build a simple game I can play with my child on a phone or iPad.
 === PART 1: FILL THIS IN ===
 
 About my child:
-- Name: [first name or nickname]
+- Name: [a nickname is fine]
 - Age: [age]. Reading level: [can't read yet / early reader / reads well]
 - They love: [shows, animals, colors, foods, toys, places]
 
