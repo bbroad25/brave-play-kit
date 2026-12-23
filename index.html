@@ -198,11 +198,11 @@ After the first version, I'll tell you how my child reacted and we'll adjust it 
 /* ---- Request form settings: fill in ONE of these before launch ----
    REQUEST_ENDPOINT: a form service URL that accepts POSTs, e.g. https://formspree.io/f/XXXXXXX (free tier)
    REQUEST_EMAIL: fallback, opens the parent's email app with their answers filled in */
-const REQUEST_ENDPOINT='';
-const REQUEST_EMAIL='bbroad25@gmail.com';
+const REQUEST_ENDPOINT='https://formspree.io/f/mnpvodod';
+const REQUEST_EMAIL='';
 document.getElementById('req').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,msg=document.getElementById('reqMsg'),d=Object.fromEntries(new FormData(f).entries());
  const ok=()=>{f.reset();msg.textContent='Thank you! We got your request and will email you, usually within a week.'};
- if(REQUEST_ENDPOINT){try{const r=await fetch(REQUEST_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)});if(r.ok)return ok();throw 0}catch(_){msg.textContent='Sorry, that did not send. Please try again in a minute.';return}}
+ if(REQUEST_ENDPOINT){try{const r=await fetch(REQUEST_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(Object.assign({_subject:'Brave Play game request'},d))});if(r.ok)return ok();throw 0}catch(_){msg.textContent='Sorry, that did not send. Please try again in a minute.';return}}
  if(REQUEST_EMAIL){const body=Object.entries(d).filter(([k])=>k!=='ok').map(([k,v])=>k+': '+v).join('\n');location.href='mailto:'+REQUEST_EMAIL+'?subject='+encodeURIComponent('Brave Play game request')+'&body='+encodeURIComponent(body);msg.textContent='Your email app should open with your answers. Just press send.';return}
  msg.textContent='Requests are not open yet. Check back soon!'});
 </script>
