@@ -11,7 +11,7 @@ That's one family's story, not a promise. The point: any parent can now build a 
 2. Paste it into Claude.
 3. Play it with your kid, then tell Claude what happened and adjust.
 
-Or ask us to build one: fill in the request form on the website.
+Or ask us to build one: fill in the request form at https://brave-play-kit.vercel.app/#request
 
 Or skip the AI entirely: copy the [Brave Ladder template](templates/) and edit its settings.
 
