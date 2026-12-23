@@ -11,7 +11,9 @@
 - taps STOP whenever they want
 - says how it felt and earns a light for their night sky
 
-**Make your own version.** Edit the `CONFIG` block at the top (words, steps, sound, real-life tip), or paste the whole file into Claude and say, for example:
+**Make your own version.** Edit the `CONFIG` block at the top of `index.html` (words, steps, sound, real-life tip). The drawings live in `img/ladder/`.
+
+Working with an AI instead? Paste in [classic.html](brave-ladder/classic.html). It's the first version of the game, with the drawings built into one file, so there's nothing else to attach. Then say, for example:
 
 > Use this template. My son is 5 and scared of the hair clippers. He loves trucks and the color green. Draw friendly clippers, and make the steps go from "look at them on the shelf" to "let them hum on your hand."
 
