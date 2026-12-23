@@ -13,7 +13,7 @@ That's one family's story, not a promise. The point: any parent can now build a 
 
 Or ask us to build one: fill in the request form at https://brave-play-kit.vercel.app/#request
 
-Or skip the AI entirely: copy the [Brave Ladder template](templates/) and edit its settings.
+Or skip the AI entirely: [play Brave Ladder](https://brave-play-kit.vercel.app/templates/brave-ladder/), pick the fear, and go. It is also a [template](templates/) you can edit.
 
 ## Check whether it's helping
 Use the [bravery check](guides/bravery-check.md): rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It takes a minute and stays on your device.
@@ -21,7 +21,7 @@ Use the [bravery check](guides/bravery-check.md): rate how scared your child is 
 ## What's here
 - [RULES.md](RULES.md): the 8 brave-play design rules
 - [prompts/](prompts/): the template prompt and real build prompts
-- [templates/](templates/): Brave Ladder, a ready-to-edit game that follows all 8 rules
+- [templates/](templates/): Brave Ladder, a ready-to-play game for any fear that follows all 8 rules
 - [games/tie-it-down](games/tie-it-down/): play the original ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
 - [tools/bravery-check](tools/bravery-check/): the before-and-after check
 - [guides/parent-guide.md](guides/parent-guide.md): playtesting tips

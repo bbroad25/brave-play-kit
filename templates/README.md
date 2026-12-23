@@ -1,10 +1,18 @@
 # Templates
 
 ## Brave Ladder
-[brave-ladder/index.html](brave-ladder/index.html) is a ready-made game that follows all 8 rules. Change the `CONFIG` block at the top (the scary thing, the brave steps, the big moment, stickers) and you have a new game.
+[brave-ladder/index.html](brave-ladder/index.html) is a ready-made game that follows all 8 rules. [Play it here](https://brave-play-kit.vercel.app/templates/brave-ladder/).
 
-Easiest way: paste the whole file into Claude and say, for example:
+**No editing needed.** The first screen lets a grown-up pick the fear (dogs, vacuum, the dark, thunder, loud potty, doctor, or type in your own) and a buddy. Then the child:
 
-> Use this template. My son is 5 and scared of the vacuum cleaner. He loves trucks and the color green. Make the brave steps go from "watch it from the doorway" to "push the button that turns it on."
+- lights four lanterns, far away to up close, in any order
+- makes the scary thing silly: party hat, glasses, tiny, dancing
+- holds a button to make the scary part happen, at a loudness they choose. It stops the moment they let go
+- taps STOP whenever they want
+- says how it felt and earns a light for their night sky
 
-Want something fancier, like the walking world in Doggy Walk? Start from the [template prompt](../prompts/template.md) instead.
+**Make your own version.** Edit the `CONFIG` block at the top (words, steps, sound, real-life tip), or paste the whole file into Claude and say, for example:
+
+> Use this template. My son is 5 and scared of the hair clippers. He loves trucks and the color green. Draw friendly clippers, and make the steps go from "look at them on the shelf" to "let them hum on your hand."
+
+Want something completely different? Start from the [template prompt](../prompts/template.md) instead.
