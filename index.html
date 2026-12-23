@@ -12,7 +12,7 @@
 <p class="say">A dad and his 4-year-old made these. Your kid is the boss of the scary thing: they decide when it starts, how close it gets, and when they're done.</p>
 </div>
 <div id="run"><p class="vh">A marble run with four ramps: see it from far away, make it silly, get a little closer, you pick what's next.</p>
-<span id="track" class="s " aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run.webp);"></span>
+<span id="track" class="s " aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run.webp);"></span><span class="s lay" aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run-lab.webp);"></span><span class="s lay lit" aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run-lit.webp);"></span><span class="s lay lit" aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run-lit.webp);"></span><span class="s lay lit" aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run-lit.webp);"></span><span class="s lay lit" aria-hidden="true" style="aspect-ratio:440/740;background-image:url(img/run-lit.webp);"></span>
 <div id="mb"><span class="s face" aria-hidden="true" style="aspect-ratio:52/52;background-image:url(img/marble.webp);"></span><span class="s hat" aria-hidden="true" style="aspect-ratio:46/44;background-image:url(img/hat.webp);"></span></div>
 <span id="spi" class="s " aria-hidden="true" style="aspect-ratio:120/176;background-image:url(img/spider.webp);"></span><span id="bal" class="s " aria-hidden="true" style="aspect-ratio:154/268;background-image:url(img/ballerina.webp);"></span><span id="bur" class="s " aria-hidden="true" style="aspect-ratio:160/160;background-image:url(img/burst.webp);"></span>
 <button class="btn" id="go">Let go!</button></div></div>
@@ -33,21 +33,23 @@
 <p>These are games, not therapy. If a fear has lasted months or is getting worse, talk to your pediatrician.</p></footer>
 </div><script>
 
-const R=[[22, 150, 352, 198], [418, 268, 88, 316], [22, 386, 352, 434], [418, 504, 96, 552]],W=440,r=24,$=i=>document.getElementById(i),mb=$('mb'),go=$('go');let AC,x,y,a,raf;
+const R=[[22, 150, 352, 198], [418, 268, 88, 316], [22, 386, 352, 434], [418, 504, 96, 552]],W=440,r=24,$=i=>document.getElementById(i),mb=$('mb'),go=$('go');let x,y,a,raf;
 function put(){const k=$('run').clientWidth/W;mb.style.transform=`translate(${(x-26)*k}px,${(y-26)*k}px)`;mb.firstElementChild.style.transform=`rotate(${a}rad)`}
-function reset(){x=45;y=117;a=0;mb.classList.remove('hatted');put()}
-function note(f,t=0,v=.16){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback';if(AC.state!=='running')AC.resume();const n=AC.currentTime+t,o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.008);g.gain.exponentialRampToValueAtTime(.0001,n+.5);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+.55)}catch(e){}}
+function reset(){x=45;y=117;a=0;mb.classList.remove('hatted');LIT.forEach(l=>l.style.clipPath='');put()}
+/* each label colors in as the marble rolls past it */
+const LIT=[...document.querySelectorAll('.lit')],BAND=[[140,262],[262,380],[380,498],[498,610]];
+function light(i,p){const b=BAND[i],r=R[i][2]>R[i][0];LIT[i].style.clipPath=`inset(${b[0]/7.4}% ${r?100-p:0}% ${100-b[1]/7.4}% ${r?0:p}%)`}
 function kick(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
-function drop(){reset();go.disabled=true;kick($('spi'),'sw');note(392);let vx=0,vy=0,i=0,on=false,last=performance.now(),hit=-1;const g=1500;
+function drop(){reset();go.disabled=true;kick($('spi'),'sw');let vx=0,vy=0,i=0,on=false,last=performance.now(),hit=-1;const g=1500;
  const surf=(q,px)=>q[1]+(q[3]-q[1])*(px-q[0])/(q[2]-q[0])-r;
- (function f(now){let dt=Math.min(.034,(now-last)/1000);last=now;for(let s=0;s<4;s++){const h=dt/4,q=R[i];
+ (function f(now){let dt=Math.min(.034,(now-last)/1000)*2;last=now;for(let s=0;s<8;s++){const h=dt/8,q=R[i];
   if(q){const d=Math.sign(q[2]-q[0]),lo=Math.min(q[0],q[2])-8,hi=Math.max(q[0],q[2])+4,sl=Math.abs((q[3]-q[1])/(q[2]-q[0]));
    if(on){vx+=d*g*sl*.95*h;x+=vx*h;y=surf(q,x);if((q[2]-x)*d<0){on=false;vy=Math.abs(vx)*sl;i++}}
    else{vy+=g*h;x+=vx*h;y+=vy*h;if(x>416){x=416;vx*=-.25}if(x<24){x=24;vx*=-.25}
-    if(x>lo&&x<hi&&y>=surf(q,x)){y=surf(q,x);if(vy>130){vy*=-.28}else{on=true;vy=0}if(hit<i){hit=i;note([523,587,659,784][i]);if(i===1)mb.classList.add('hatted')}}}}
-  else{vy+=g*h;x+=vx*h;y+=vy*h;if(x<44){x=44;vx*=-.2}if(x>72){x=72;vx*=-.2}if(y>=676){y=676;x=58;a=0;put();end();return}}
-  a+=vx*h/19}put();raf=requestAnimationFrame(f)})(last)}
-function end(){[523,659,784,1047].forEach((n,i)=>note(n,i*.1));kick($('bur'),'on');kick($('bal'),'tw');go.textContent='Again!';go.disabled=false}
+    if(x>lo&&x<hi&&y>=surf(q,x)){y=surf(q,x);if(vy>130){vy*=-.28}else{on=true;vy=0}if(hit<i){hit=i;if(i===1)mb.classList.add('hatted')}}}}
+  else{vy+=g*h;x+=vx*h;y+=vy*h;if(x<44){x=44;vx*=-.2}if(x>72){x=72;vx*=-.2}if(y>=676){y=676;x=58;a=0;put();for(let q=0;q<4;q++)light(q,R[q][2]>R[q][0]?100:0);end();return}}
+  a+=vx*h/19}put();if(R[i]&&on)light(i,x/4.4);for(let q=0;q<i;q++)light(q,R[q][2]>R[q][0]?100:0);raf=requestAnimationFrame(f)})(last)}
+function end(){kick($('bur'),'on');kick($('bal'),'tw');go.textContent='Again!';go.disabled=false}
 go.onclick=drop;reset();addEventListener('resize',put);
 
 </script></body></html>

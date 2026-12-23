@@ -62,12 +62,16 @@ def lantern(d,x,y,k=1):
 # ---------- the marble run: four ramps ----------
 RUN=dict(w=440,h=740,ramps=[[22,150,352,198],[418,268,88,316],[22,386,352,434],[418,504,96,552]],labels=['See it from far away','Make it silly','Get a little closer',"You pick what's next"])
 CL=[RED,BLU,GRN,ORG]
+def labels(lit):
+    def f(d):
+        for (x1,y1,x2,y2),c,t in zip(RUN['ramps'],CL,RUN['labels']):
+            s=1 if x2>x1 else -1;u=2.75;W=width(t,u);sl=(y2-y1)/(x2-x1);x0=48 if s>0 else 398-W;y0=y1+(x0-x1)*sl+(39 if s>0 else 41);write(d,t,x0,y0,u,c if lit else BLK,6.6 if lit else 4,slope=sl,wild=.75)
+    return f
 def run(d):
     for px in(22,418):d.line([(px-6,132 if px<50 else 250),(px-7,430),(px-5,732)],GRY,7)
     for (x1,y1,x2,y2),c,t in zip(RUN['ramps'],CL,RUN['labels']):
         n=8;P=[(x1+(x2-x1)*i/n,y1+(y2-y1)*i/n) for i in range(n+1)];d.line(P,c,13,wob=1.1);d.line([(a,b+1) for a,b in P],BLK,2.2,a=.55,wob=1.5)
         s=1 if x2>x1 else -1;d.line([(x2,y2),(x2+s*7,y2+5)],c,11)
-        u=2.75;W=width(t,u);sl=(y2-y1)/(x2-x1);x0=48 if s>0 else 398-W;y0=y1+(x0-x1)*sl+(39 if s>0 else 41);write(d,t,x0,y0,u,BLK,4,slope=sl,wild=.75)
     # bumpers
     d.line([(434,232),(436,262)],PUR,10);d.line([(6,352),(5,380)],PUR,10);d.line([(434,470),(436,498)],PUR,10)
     # cup
@@ -108,10 +112,11 @@ def burst(d):
     for i in range(12):
         t=i/12*6.28;r=58+(i%2)*10;d.line([(80+34*math.cos(t),80+34*math.sin(t)),(80+r*math.cos(t),80+r*math.sin(t))],[RED,BLU,GRN,ORG,PNK,PUR][i%6],7)
 sz={}
-for n,w,h,f in(('run',440,740,run),('marble',52,52,marble),('hat',46,44,phat),('spider',120,176,spider),('ballerina',154,268,baller),('game-wind',440,334,g1),('game-dog',440,334,g2),('story-1',400,324,s1),('story-2',400,324,s2),('story-3',400,324,s3),('burst',160,160,burst)):
+for n,w,h,f in(('run',440,740,run),('run-lab',440,740,labels(0)),('run-lit',440,740,labels(1)),('marble',52,52,marble),('hat',46,44,phat),('spider',120,176,spider),('ballerina',154,268,baller),('game-wind',440,334,g1),('game-dog',440,334,g2),('story-1',400,324,s1),('story-2',400,324,s2),('story-3',400,324,s3),('burst',160,160,burst)):
     sz[n]=[w,h]
-    if n in('run','game-dog'):sheet(n,w,h,f)
+    if n.startswith('run'):sheet(n,w,h,f)
 U=11;LW=11
 for n,t,c in(('w-small','Small',BLK),('w-games','games',BLK),('w-for','for',BLK),('w-big','big',[BLU]),('w-fears','fears.',[BLU])):sz[n]=word(n,t,U,c,LW if c==BLK else 14)
 for n,t,c in(('t-wind','Wind and big inflatables',BLU),('t-dog','Dogs, the dark, the doctor',BRN),('t-story','How it started',BLK),('t-name','Brave Play Kit',RED)):sz[n]=word(n,t,4.2,c,5.6,wild=.8)
+old=json.load(open('sizes.json'))['sz'];old.update(sz);sz=old
 json.dump(dict(sz=sz,run=RUN),open('sizes.json','w'))
