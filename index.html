@@ -8,7 +8,7 @@
 :root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--pink:#FF7AB6;--sky:#8FA8FF;--mint:#5FD39A;--line:#4A5690}
 *{box-sizing:border-box}
 html{background:var(--night)}
-body{margin:0;background:var(--night);color:var(--cream);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--night);color:var(--cream);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
 a{color:var(--sun)}a:hover{color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:16px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));position:relative}
 .sky{position:absolute;top:0;right:0;width:440px;max-width:100%;height:340px;pointer-events:none;overflow:hidden}
@@ -32,19 +32,19 @@ h2{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:0 0 12px}
 .card.dash{background:none;border:2px dashed var(--line);box-shadow:none}
 .card.sunny{background:var(--sun);color:var(--night);box-shadow:6px 6px 0 var(--pink)}
 .card.sunny a{color:var(--night)}
-.card p{margin:0 0 12px}.card p:last-child{margin-bottom:0}
+.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
 .note{font-size:15px;color:var(--dim)}
 .card.sunny .note{color:#3a4168}
 .ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
 .ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px}
 .dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.stickers{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 20px}
+.stickers{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 12px}
 .stk{color:var(--night);border:3px solid var(--cream);border-radius:14px;padding:10px 15px;font-weight:800;font-size:16px}
 .rules{padding-left:0;list-style:none;counter-reset:r;margin:0}
-.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:4px;padding:12px 0;border-bottom:2px dashed var(--line)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;gap:4px;padding:10px 0;line-height:1.45;border-bottom:2px dashed var(--line)}
 .rules li::before{content:counter(r);font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--sun)}
 .rules b{color:var(--cream)}.rules li{color:var(--soft)}
-.steps{padding-left:22px;color:var(--soft)}.steps li{margin:6px 0}
+.steps{padding-left:22px;color:var(--soft);margin:0 0 16px}.steps li{margin:4px 0}
 pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border:2px solid var(--line);border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
 form label{display:block;font-weight:800;margin:16px 0 4px;font-size:16px}
 form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:3px solid var(--night);background:#fff;color:#1b1f33}
@@ -64,11 +64,23 @@ section{margin-top:48px}
  .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px;padding-top:56px}
  .hero .card{margin-top:40px}
  .btns{flex-direction:row}.btns .btn{flex:1}
- section{margin-top:72px}
+ section{margin-top:56px}
  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grid2.top{align-items:start}
  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .lead{font-size:20px}
+}
+.rules.two li{padding:9px 0}
+.split{display:flex;flex-direction:column;gap:28px}.stack{display:flex;flex-direction:column;gap:28px}
+@media (min-width:760px){
+ .rules.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+ .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+ .split>div:first-child{display:flex}
+ .split .card.dash{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+ .split .card.dash .btn{align-self:flex-start}
+ .stack{gap:24px}
+ #make pre{max-height:300px;margin:0}
+ #make{align-items:center}
 }
 </style><body>
 <div class="wrap">
@@ -91,12 +103,7 @@ section{margin-top:48px}
 </ol></div>
 </div>
 
-<section class="grid2 top">
-<div>
-<h2>How it started</h2>
-<div class="card dash"><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p><a class="btn dark inline" href="games/tie-it-down/">Play Tie It Down</a></div>
-</div>
-<div>
+<section>
 <h2>The rules</h2>
 <div class="stickers" aria-hidden="true">
 <span class="stk" style="background:var(--sky);transform:rotate(-3deg)">Kid is the boss</span>
@@ -104,7 +111,7 @@ section{margin-top:48px}
 <span class="stk" style="background:var(--sun);transform:rotate(-1deg)">Silly beats scary</span>
 <span class="stk" style="background:var(--mint);transform:rotate(3deg)">Tiny steps win</span>
 </div>
-<ol class="rules">
+<ol class="rules two">
 <li><span><b>The child is in charge.</b> Nothing scary happens until they tap for it.</span></li>
 <li><span><b>A big stop button, always.</b> It works instantly, every time.</span></li>
 <li><span><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</span></li>
@@ -114,6 +121,18 @@ section{margin-top:48px}
 <li><span><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</span></li>
 <li><span><b>Bridge to real life.</b> Play together, then let them choose how close to go.</span></li>
 </ol>
+</section>
+
+<section>
+<h2>How it started</h2>
+<div class="split">
+<div>
+<div class="card dash"><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p><a class="btn dark inline" href="games/tie-it-down/">Play Tie It Down</a></div>
+</div>
+<div class="stack">
+<div class="card"><h2 style="font-size:24px">No AI? Start from a template</h2><p><b>Brave Ladder</b> is a ready-made game that follows all 8 rules. Change the scary thing, the brave steps and the stickers, and it's yours.</p><a class="btn inline" href="templates/brave-ladder/">Try Brave Ladder</a></div>
+<div class="card"><h2 style="font-size:24px">Is it helping?</h2><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn inline" href="tools/bravery-check/">Open the bravery check</a></div>
+</div>
 </div>
 </section>
 
@@ -149,10 +168,7 @@ Game rules, please follow all of them:
 After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre></div>
 </section>
 
-<section class="grid2">
-<div class="card"><h2 style="font-size:24px">No AI? Start from a template</h2><p><b>Brave Ladder</b> is a ready-made game that follows all 8 rules. Change the scary thing, the brave steps and the stickers, and it's yours.</p><a class="btn inline" href="templates/brave-ladder/">Try Brave Ladder</a></div>
-<div class="card"><h2 style="font-size:24px">Is it helping?</h2><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn inline" href="tools/bravery-check/">Open the bravery check</a></div>
-</section>
+
 
 <section id="request">
 <div class="card sunny">
@@ -161,10 +177,10 @@ After the first version, I'll tell you how my child reacted and we'll adjust it 
 <form id="req"><div class="formgrid">
 <label>Your email (to send the game)<input type="email" name="email" required autocomplete="email"></label>
 <label>Child's age<select name="age" required><option value="">Choose</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
-<label class="full">What are they scared of (or struggling with)?<textarea name="fear" rows="2" required placeholder="e.g. dogs coming close, the vacuum, getting a haircut"></textarea></label>
-<label class="full">What do they do when they're scared?<textarea name="reaction" rows="2" placeholder="e.g. freezes, cries, hides behind me"></textarea></label>
-<label class="full">What do they love?<textarea name="loves" rows="2" required placeholder="e.g. unicorns, trucks, the color green, pasta"></textarea></label>
-<label class="full">What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
+<label>What are they scared of (or struggling with)?<textarea name="fear" rows="2" required placeholder="e.g. dogs coming close, the vacuum, getting a haircut"></textarea></label>
+<label>What do they do when they're scared?<textarea name="reaction" rows="2" placeholder="e.g. freezes, cries, hides behind me"></textarea></label>
+<label>What do they love?<textarea name="loves" rows="2" required placeholder="e.g. unicorns, trucks, the color green, pasta"></textarea></label>
+<label>What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
 <label>They'll play on<select name="device"><option>Phone</option><option>iPad or tablet</option><option>Either</option></select></label>
 </div><label class="chk"><input type="checkbox" name="ok" required> I didn't include my child's name, photos or anything identifying, and I understand this is a playful tool, not therapy.</label>
 <button class="btn" type="submit" style="max-width:360px">Send my request</button>
