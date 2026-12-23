@@ -290,6 +290,8 @@ function scarySound(kind,vol){if(!audio())return()=>{};const out=AC.createGain()
  else if(kind==='heartbeat')every(900,()=>{tone(120,now(),.16,1,'triangle',70,out);tone(105,now()+.23,.16,.8,'triangle',60,out)});
  else every(480,()=>tone(180,now(),.38,.7,'triangle',520,out));
  return()=>{clearInterval(timer);out.gain.cancelScheduledValues(AC.currentTime);out.gain.setValueAtTime(0,AC.currentTime);nodes.forEach(n=>{try{n.stop()}catch(e){}});out.disconnect()}}
+/* iPhones mute web sound when the ringer switch is off unless the page plays as media */
+let sil=null;function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}audio();if(!sil){try{const n=1600,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);sil=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));sil.loop=true;sil.setAttribute('playsinline','');sil.play().catch(()=>{sil=null})}catch(e){sil=null}}}
 const hushVoice=()=>{if('speechSynthesis'in window)speechSynthesis.cancel()};
 function say(t){t=words(t);$('#bub').textContent=t;hushVoice();if(state.voice&&'speechSynthesis'in window){const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));u.voice=v.find(v=>/samantha|ava|allison|google us/i.test(v.name))||v[0]||null;u.lang='en-US';u.rate=.92;u.pitch=1.08;speechSynthesis.speak(u)}}
 
@@ -343,7 +345,7 @@ $('#stones').innerHTML=[1,2,3,4].map(n=>`<button class="stone">${stoneSVG(n)}</b
 $('#stones').querySelectorAll('.stone').forEach((b,i)=>b.onclick=()=>{if(!ended)step(i)});
 $('#stop').onclick=stopAll;
 {const b=$('#big');b.addEventListener('pointerdown',e=>{try{b.setPointerCapture(e.pointerId)}catch(_){}press(e)});['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,()=>release()));b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat)press(e)});b.addEventListener('keyup',()=>release());b.addEventListener('blur',()=>release());b.addEventListener('contextmenu',e=>e.preventDefault())}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){release(true);hushVoice()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){release(true);hushVoice();if(sil)sil.pause()}else if(sil&&!$('#game').hidden)sil.play().catch(()=>{sil=null})});
 const sndIcon=()=>{$('#snd').innerHTML=`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${CREAM}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="${CREAM}"/>${state.voice?'<path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M17 9.5l5 5M22 9.5l-5 5"/>'}</svg>`;$('#snd').setAttribute('aria-pressed',state.voice)};
 $('#snd').onclick=()=>{state.voice=!state.voice;save();sndIcon();if(!state.voice)hushVoice()};
 $('#home').onclick=()=>{release(true);run++;hushVoice();$('#game').hidden=true;$('#setup').hidden=false;buildSetup()};
@@ -368,7 +370,7 @@ function buildSetup(){const showC=()=>$('#customBox').hidden=state.fear!=='custo
  radios($('#buds'),Object.keys(BUDS),()=>state.buddy,k=>buddySVG(k)+`<span>${BUDS[k].n}</span>`,()=>'',k=>{state.buddy=k});showC();
  if(CONFIG.only){$('#fears').hidden=true;$('#l1').hidden=true}
  $('#cname').value=state.cname;$('#cemoji').value=state.emoji;$('#kid').value=state.kid}
-$('#play').onclick=()=>{state.cname=$('#cname').value;state.emoji=$('#cemoji').value.trim();state.kid=$('#kid').value.trim();if(state.fear==='custom'&&!state.cname.trim()){$('#cname').focus();return}save();audio();begin()};
+$('#play').onclick=()=>{state.cname=$('#cname').value;state.emoji=$('#cemoji').value.trim();state.kid=$('#kid').value.trim();if(state.fear==='custom'&&!state.cname.trim()){$('#cname').focus();return}save();unlock();begin()};
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('#game').hidden)layout()},80)});
 buildSetup();
 </script></body></html>

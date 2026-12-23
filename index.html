@@ -2,147 +2,109 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brave Play Kit</title>
 <meta name="description" content="Small games for big fears. Turn the thing your kid is scared of into a silly game you play together.">
+<meta property="og:title" content="Brave Play Kit"><meta property="og:description" content="Small games for big fears, made by a dad and his 4-year-old."><meta property="og:image" content="https://brave-play-kit.vercel.app/img/tie-it-down.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10183A">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--pink:#FF7AB6;--sky:#8FA8FF;--mint:#5FD39A;--line:#4A5690}
+:root{--night:#10183A;--deep:#1A2550;--cream:#F5EFD8;--soft:#D3D6EA;--dim:#A9B0D4;--sun:#FFD66B;--line:#34407A}
 *{box-sizing:border-box}
-html{background:var(--night)}
-body{margin:0;background:var(--night);color:var(--cream);font:18px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
-a{color:var(--sun)}a:hover{color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:16px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));position:relative}
-.sky{position:absolute;top:0;right:0;width:440px;max-width:100%;height:340px;pointer-events:none;overflow:hidden}
-.sky svg{position:absolute;right:0;top:0;transform:scale(.6);transform-origin:top right}
-@media (min-width:760px){.sky svg{transform:none}}
-nav{display:flex;justify-content:space-between;align-items:center;position:relative}
-.logo{background:var(--sun);color:var(--night);font:800 16px 'Bricolage Grotesque',sans-serif;padding:7px 14px;border-radius:999px;border:3px solid var(--cream);text-decoration:none}
-nav a.gh{font-weight:800;font-size:15px}
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.5px}
-h1{font-size:clamp(46px,11vw,72px);line-height:.95;letter-spacing:-1.5px;margin:0;position:relative}
-h1 span{color:var(--sun)}
-h2{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:0 0 12px}
-.lead{font-size:19px;color:var(--soft);margin:20px 0 0;max-width:560px}
-.btns{display:flex;flex-direction:column;gap:14px;margin-top:24px}
-.btn{display:block;text-align:center;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:14px 18px;border-radius:16px;border:3px solid var(--cream);box-shadow:5px 5px 0 var(--pink);text-decoration:none;cursor:pointer;transition:transform .1s,box-shadow .1s}
-.btn:hover{color:var(--night);transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pink)}
-.btn.dark{background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--sky)}
-.btn.dark:hover{box-shadow:3px 3px 0 var(--sky)}
-.btn.inline{display:inline-block;margin-top:6px}
-.card{background:var(--deep);border:3px solid var(--cream);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--sun);margin:0}
-.card.dash{background:none;border:2px dashed var(--line);box-shadow:none}
-.card.sunny{background:var(--sun);color:var(--night);box-shadow:6px 6px 0 var(--pink)}
-.card.sunny a{color:var(--night)}
-.card p{margin:0 0 10px}.card p:last-child{margin-bottom:0}
-.note{font-size:15px;color:var(--dim)}
-.card.sunny .note{color:#3a4168}
-.ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
-.ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px}
-.dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
-.stickers{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 12px}
-.stk{color:var(--night);border:3px solid var(--cream);border-radius:14px;padding:10px 15px;font-weight:800;font-size:16px}
-.rules{padding-left:0;list-style:none;counter-reset:r;margin:0}
-.rules li{counter-increment:r;display:grid;grid-template-columns:40px 1fr;gap:4px;padding:10px 0;line-height:1.45;border-bottom:2px dashed var(--line)}
-.rules li::before{content:counter(r);font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--sun)}
-.rules b{color:var(--cream)}.rules li{color:var(--soft)}
-.steps{padding-left:22px;color:var(--soft);margin:0 0 16px}.steps li{margin:4px 0}
-pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border:2px solid var(--line);border-radius:16px;padding:18px;font-size:15px;line-height:1.5;max-height:420px;overflow:auto}
-form label{display:block;font-weight:800;margin:16px 0 4px;font-size:16px}
-form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;padding:12px 14px;border-radius:12px;border:3px solid var(--night);background:#fff;color:#1b1f33}
-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px}form .chk input{margin-top:5px;width:22px;height:22px;flex:none;accent-color:var(--night)}
-form .btn{width:100%;margin-top:18px;background:var(--night);color:var(--cream);box-shadow:5px 5px 0 var(--pink)}
-#reqMsg{font-weight:700;color:var(--night)}
-footer{margin-top:48px;font-size:14px;color:var(--dim)}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-.hero{display:grid;gap:32px;padding-top:72px;position:relative}
-section{margin-top:48px}
-.grid2{display:grid;gap:40px 32px}
-.grid2>div{min-width:0}
+html{background:var(--night);overflow-x:hidden}
+body{margin:0;position:relative;color:var(--cream);font:18px/1.55 Nunito,system-ui,sans-serif;overflow-x:hidden;
+background:var(--night);}
+a{color:var(--sun);text-underline-offset:3px}a:hover{color:#fff}
+.wrap{max-width:1060px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));position:relative}
+.sky{position:absolute;inset:0 0 auto;height:560px;overflow:hidden;pointer-events:none}
+.stars{position:absolute;top:0;left:50%;margin-left:-750px;width:1500px;height:560px;opacity:.75}
+nav{display:flex;justify-content:space-between;align-items:baseline;position:relative;font-weight:700;font-size:16px}
+nav .logo{color:var(--cream);text-decoration:none;font:800 19px 'Bricolage Grotesque',sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(44px,11.5vw,68px);line-height:.98;letter-spacing:-1.6px;margin:0}
+h2{font-size:27px;line-height:1.12;letter-spacing:-.4px;margin:0}
+h3{font-size:20px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 14px}p:last-child{margin-bottom:0}
+.hero{display:grid;gap:30px;padding-top:40px;position:relative}
+.lead{font-size:20px;color:var(--soft);margin:18px 0 0;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
+.btn{display:inline-block;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:13px 22px;border-radius:12px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#FFE39A;color:var(--night)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}
+.acts::before{content:"";order:1;flex-basis:100%;height:0;margin-top:-14px}.acts .txt{order:2;font-weight:800}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:14px}
+figcaption{font-size:15px;color:var(--dim);margin-top:8px}
+section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:14px;scroll-margin-top:8px}
+section>div{min-width:0}
+ol{margin:0;padding-left:1.35em}
+ol li{margin:0 0 9px;padding-left:5px;color:var(--soft)}ol li:last-child{margin-bottom:0}
+ol li::marker{font-weight:800;color:var(--cream)}ol b{color:var(--cream)}
+.item+.item{margin-top:22px}
+.note{font-size:15.5px;color:var(--dim)}
+pre{white-space:pre-wrap;background:#0A0F26;color:var(--cream);border-radius:12px;padding:18px;font-size:14.5px;line-height:1.5;max-height:380px;overflow:auto;margin:16px 0 0}
+#copy{margin-top:16px}
 .formgrid{display:grid;gap:0 20px}
-.formgrid .full{grid-column:1/-1}
-@media (min-width:760px){
- .wrap{padding-top:20px}
- .hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:48px;padding-top:56px}
- .hero .card{margin-top:40px}
- .btns{flex-direction:row}.btns .btn{flex:1}
- section{margin-top:56px}
- .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid2.top{align-items:start}
+form label{display:block;font-weight:700;margin:16px 0 0;font-size:16px}
+form input:not([type=checkbox]),form select,form textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:17px;font-weight:400;padding:11px 13px;border-radius:10px;border:0;background:var(--cream);color:#1b1f33}
+form ::placeholder{color:#6b6f86}
+form .chk{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:15.5px;color:var(--soft);margin-top:20px}form .chk input{margin-top:3px;width:22px;height:22px;flex:none;accent-color:var(--sun)}
+form .btn{margin-top:18px}
+#reqMsg{font-weight:700;color:var(--cream);margin-top:12px}
+footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+@media (min-width:860px){
+ .wrap{padding-top:24px}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;align-items:center;padding-top:48px}
+ section{grid-template-columns:270px minmax(0,1fr);gap:44px;margin-top:52px;padding-top:34px}
  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .lead{font-size:20px}
 }
-.rules.two li{padding:9px 0}
-.split{display:flex;flex-direction:column;gap:28px}.stack{display:flex;flex-direction:column;gap:28px}
-@media (min-width:760px){
- .rules.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
- .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:stretch}
- .split>div:first-child{display:flex}
- .split .card.dash{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
- .split .card.dash .btn{align-self:flex-start}
- .stack{gap:24px}
- #make pre{max-height:300px;margin:0}
- #make{align-items:center}
-}
-</style><body>
+</style></head><body>
+<div class="sky"><svg class="stars" viewBox="0 0 1500 560" fill="#F5EFD8" aria-hidden="true"><circle cx="1275" cy="261" r="1.4" opacity="0.35"/><circle cx="953" cy="255" r="0.9" opacity="0.5"/><circle cx="231" cy="380" r="1.9" opacity="0.5"/><circle cx="779" cy="104" r="1.1" opacity="0.35"/><circle cx="1497" cy="221" r="1.9" opacity="0.7"/><circle cx="372" cy="398" r="1.1" opacity="0.35"/><circle cx="284" cy="455" r="1.1" opacity="0.5"/><circle cx="3" cy="5" r="1.1" opacity="0.5"/><circle cx="339" cy="170" r="1.4" opacity="0.7"/><circle cx="407" cy="209" r="1.1" opacity="0.5"/><circle cx="784" cy="305" r="0.9" opacity="0.7"/><circle cx="849" cy="169" r="1.1" opacity="0.7"/><circle cx="133" cy="339" r="1.4" opacity="0.35"/><circle cx="1220" cy="346" r="0.9" opacity="0.7"/><circle cx="727" cy="313" r="1.9" opacity="0.7"/><circle cx="378" cy="492" r="1.9" opacity="0.5"/><circle cx="116" cy="262" r="0.9" opacity="0.7"/><circle cx="827" cy="18" r="1.9" opacity="0.7"/><circle cx="770" cy="9" r="1.9" opacity="0.35"/><circle cx="1449" cy="185" r="1.1" opacity="0.35"/><circle cx="503" cy="473" r="1.4" opacity="0.7"/><circle cx="1074" cy="256" r="1.9" opacity="0.35"/><circle cx="1207" cy="376" r="1.4" opacity="0.35"/><circle cx="886" cy="93" r="1.1" opacity="0.7"/><circle cx="1050" cy="371" r="1.1" opacity="0.7"/><circle cx="564" cy="94" r="1.4" opacity="0.7"/><circle cx="627" cy="181" r="0.9" opacity="0.5"/><circle cx="1476" cy="316" r="1.9" opacity="0.5"/><circle cx="1474" cy="49" r="0.9" opacity="0.9"/><circle cx="65" cy="243" r="1.4" opacity="0.7"/><circle cx="933" cy="431" r="1.1" opacity="0.35"/><circle cx="1307" cy="33" r="1.9" opacity="0.7"/><circle cx="424" cy="133" r="1.1" opacity="0.9"/><circle cx="218" cy="172" r="1.9" opacity="0.7"/><circle cx="305" cy="60" r="1.9" opacity="0.7"/><circle cx="289" cy="464" r="1.1" opacity="0.9"/><circle cx="999" cy="325" r="1.9" opacity="0.7"/><circle cx="596" cy="481" r="1.9" opacity="0.5"/><circle cx="230" cy="386" r="1.1" opacity="0.9"/><circle cx="693" cy="184" r="0.9" opacity="0.9"/><circle cx="557" cy="527" r="1.4" opacity="0.35"/><circle cx="728" cy="35" r="1.4" opacity="0.7"/><circle cx="1145" cy="287" r="1.9" opacity="0.7"/><circle cx="1414" cy="300" r="1.4" opacity="0.5"/><circle cx="1189" cy="11" r="1.9" opacity="0.7"/><circle cx="667" cy="280" r="1.9" opacity="0.7"/><circle cx="1024" cy="365" r="1.4" opacity="0.7"/><circle cx="1319" cy="353" r="1.9" opacity="0.7"/><circle cx="353" cy="460" r="1.4" opacity="0.7"/><circle cx="1061" cy="145" r="1.1" opacity="0.5"/><circle cx="741" cy="488" r="1.4" opacity="0.35"/><circle cx="1473" cy="426" r="1.1" opacity="0.9"/><circle cx="619" cy="277" r="0.9" opacity="0.5"/><circle cx="327" cy="451" r="1.1" opacity="0.5"/><circle cx="1404" cy="184" r="0.9" opacity="0.9"/><circle cx="463" cy="169" r="0.9" opacity="0.5"/><circle cx="226" cy="324" r="1.1" opacity="0.9"/><circle cx="396" cy="36" r="1.9" opacity="0.9"/><circle cx="719" cy="389" r="0.9" opacity="0.5"/><circle cx="487" cy="382" r="0.9" opacity="0.7"/><circle cx="830" cy="285" r="1.9" opacity="0.35"/><circle cx="1410" cy="382" r="0.9" opacity="0.7"/><circle cx="194" cy="302" r="1.4" opacity="0.7"/><circle cx="720" cy="132" r="1.9" opacity="0.9"/><circle cx="1154" cy="378" r="1.9" opacity="0.5"/><circle cx="321" cy="391" r="1.9" opacity="0.5"/><circle cx="272" cy="93" r="1.4" opacity="0.35"/><circle cx="782" cy="110" r="1.4" opacity="0.5"/><circle cx="666" cy="384" r="1.9" opacity="0.9"/><circle cx="463" cy="505" r="1.4" opacity="0.9"/></svg></div>
 <div class="wrap">
-<div class="sky" aria-hidden="true"><svg width="440" height="340" viewBox="0 0 440 340"><circle cx="340" cy="120" r="42" fill="#FFD66B"/><circle cx="360" cy="106" r="40" fill="#10183A"/><path d="M110 46 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#FF7AB6"/><path d="M240 70 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#8FA8FF"/><circle cx="40" cy="160" r="2.5" fill="#F5EFD8"/><circle cx="200" cy="34" r="2" fill="#F5EFD8"/><circle cx="410" cy="230" r="2" fill="#F5EFD8"/><circle cx="280" cy="190" r="1.6" fill="#F5EFD8"/></svg></div>
-<nav><a class="logo" href="#">Brave Play Kit</a><a class="gh" href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<nav><a class="logo" href="#">Brave Play Kit</a><a href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
 <div class="hero">
 <div>
-<h1>Small games for <span>big fears.</span></h1>
-<p class="lead">Turn the thing your kid is scared of into a silly game you play together, one tiny step at a time. STOP always works.</p>
-<div class="btns"><a class="btn" href="#make">Make one yourself</a><a class="btn dark" href="#request">Ask us to make one</a></div>
+<h1>Small games for big fears.</h1>
+<p class="lead">Turn the thing your kid is scared of into a silly game you play together, one tiny step at a time.</p>
+<div class="acts"><a class="btn" href="templates/brave-ladder/">Play a game now</a><a class="txt" href="#make">Make your own</a><a class="txt" href="#request">Ask us to make one</a></div>
 </div>
-<div class="card">
-<h2 style="font-size:26px;margin:0">The Brave Ladder</h2>
-<p class="note" style="color:var(--soft);margin:4px 0 0">Every game climbs the same way. Your kid picks each step.</p>
-<ol class="ladder">
-<li><span class="dot" style="background:var(--sun);transform:rotate(-6deg)">1</span>See it from far away</li>
-<li><span class="dot" style="background:var(--pink);transform:rotate(5deg)">2</span>Make it silly</li>
-<li><span class="dot" style="background:var(--sky);transform:rotate(-4deg)">3</span>Get a little closer</li>
-<li><span class="dot" style="background:var(--mint);transform:rotate(6deg)">4</span>The big brave moment</li>
-</ol></div>
+<figure><a href="games/tie-it-down/"><img src="img/tie-it-down.jpg" width="1280" height="1112" alt="A snowy yard at night. An inflatable Santa, snowman and penguin lean in the wind, held down by ropes."></a>
+<figcaption>Tie It Down, the first game. The wind is on. Nobody's going anywhere.</figcaption></figure>
 </div>
-
-<section>
-<h2>The rules</h2>
-<div class="stickers" aria-hidden="true">
-<span class="stk" style="background:var(--sky);transform:rotate(-3deg)">Kid is the boss</span>
-<span class="stk" style="background:var(--pink);transform:rotate(2deg)">STOP always works</span>
-<span class="stk" style="background:var(--sun);transform:rotate(-1deg)">Silly beats scary</span>
-<span class="stk" style="background:var(--mint);transform:rotate(3deg)">Tiny steps win</span>
-</div>
-<ol class="rules two">
-<li><span><b>The child is in charge.</b> Nothing scary happens until they tap for it.</span></li>
-<li><span><b>A big stop button, always.</b> It works instantly, every time.</span></li>
-<li><span><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</span></li>
-<li><span><b>Small brave steps, any order.</b> Praise every rung, even the easiest.</span></li>
-<li><span><b>Make it silly and safe.</b> Laughter and fear don't fit in the same moment.</span></li>
-<li><span><b>Make it theirs.</b> Their pets, places and favorite things.</span></li>
-<li><span><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</span></li>
-<li><span><b>Bridge to real life.</b> Play together, then let them choose how close to go.</span></li>
-</ol>
-</section>
 
 <section>
 <h2>How it started</h2>
-<div class="split">
+<div><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p>
+<p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p>
+<p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p></div>
+</section>
+
+<section>
+<h2>Play one now</h2>
 <div>
-<div class="card dash"><p>A dad and his 4-year-old. She'd been scared of wind and the giant inflatable decorations outside stores for over a year. So they built a game called <b>Tie It Down</b>: she blows up the inflatables, ties them down, then <i>she</i> turns on the wind and watches them stay put.</p><p>That night she said, "I loved Dad's game and I'm not scared of squishy things." The next day she walked right up to every inflatable on a holiday stroll.</p><p class="note">One family's story, not a promise. That's why this kit exists: so other parents can try it too.</p><a class="btn dark inline" href="games/tie-it-down/">Play Tie It Down</a></div>
-</div>
-<div class="stack">
-<div class="card"><h2 style="font-size:24px">No AI? Play Brave Ladder</h2><p>Pick the fear and a buddy, then hand it over. Dogs, the dark, the vacuum, thunder, loud potties, the doctor, or type in your own. Your kid lights the lanterns, makes the scary thing silly, and stops it any time.</p><a class="btn inline" href="templates/brave-ladder/">Play Brave Ladder</a></div>
-<div class="card"><h2 style="font-size:24px">Is it helping?</h2><p>Take the 1-minute <b>bravery check</b>: rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p><a class="btn inline" href="tools/bravery-check/">Open the bravery check</a></div>
-</div>
+<div class="item"><h3><a href="templates/brave-ladder/">Brave Ladder</a></h3><p>For almost any fear. Pick dogs, the dark, the vacuum, thunder, loud potties, the doctor, or type in your own. Your kid lights the lanterns, makes the scary thing silly, and stops it any time.</p></div>
+<div class="item"><h3><a href="games/tie-it-down/">Tie It Down</a></h3><p>For wind and inflatables. Pump them up, tie them down, turn on the wind.</p></div>
+<div class="item"><h3><a href="tools/bravery-check/">Bravery check</a></h3><p>Is it helping? Rate how scared your child is from 1 to 5 before the first game, then after a day, a week and a month. It stays on your device.</p></div>
 </div>
 </section>
 
-<section id="make" class="grid2 top">
+<section>
+<h2>The 8 rules every game follows</h2>
+<ol>
+<li><b>The child is in charge.</b> Nothing scary happens until they tap for it.</li>
+<li><b>A big stop button, always.</b> It works instantly, every time.</li>
+<li><b>The child causes the scary moment.</b> Being the boss of it flips fear into mastery.</li>
+<li><b>Small brave steps, any order.</b> Praise every rung, even the easiest.</li>
+<li><b>Make it silly and safe.</b> Laughter and fear don't fit in the same moment.</li>
+<li><b>Make it theirs.</b> Their pets, places and favorite things.</li>
+<li><b>Reward bravery, not perfection.</b> Stars, stickers, a collection.</li>
+<li><b>Bridge to real life.</b> Play together, then let them choose how close to go.</li>
+</ol>
+</section>
+
+<section id="make">
+<h2>Make your own</h2>
 <div>
-<h2>Make one in 5 minutes</h2>
-<ol class="steps"><li>Copy the prompt and fill in Part 1. Leave Part 2 alone.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
-<button class="btn inline" id="copy">Copy the prompt</button>
-</div>
-<div><pre id="prompt">Please build a simple game I can play with my child on a phone or iPad.
+<ol><li>Copy the prompt and fill in Part 1. Leave Part 2 alone.</li><li>Paste it into <a href="https://claude.ai">Claude</a>.</li><li>Play it with your kid, then tell Claude what happened and adjust.</li></ol>
+<button class="btn" id="copy">Copy the prompt</button>
+<pre id="prompt">Please build a simple game I can play with my child on a phone or iPad.
 
 === PART 1: FILL THIS IN ===
 
@@ -191,14 +153,13 @@ Before you give it to me, check your work:
 - Every button works, and my child can finish a round without help reading.
 - Tell me anything you couldn't check, so I can try it myself first.
 
-After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre></div>
+After the first version, I'll tell you how my child reacted and we'll adjust it together.</pre>
+</div>
 </section>
 
-
-
 <section id="request">
-<div class="card sunny">
 <h2>Want us to make one for you?</h2>
+<div>
 <p>Tell us about your child's fear and what they love. We'll build a custom game by hand and email you a link that opens on a phone or iPad, plus a one-page guide to playing it together. Free while we're testing this out.</p>
 <form id="req"><div class="formgrid">
 <label>Your email (to send the game)<input type="email" name="email" required autocomplete="email"></label>
@@ -209,16 +170,17 @@ After the first version, I'll tell you how my child reacted and we'll adjust it 
 <label>What real-life moment are you hoping for?<textarea name="goal" rows="2" placeholder="e.g. saying hi to Grandma's dog"></textarea></label>
 <label>They'll play on<select name="device"><option>Phone</option><option>iPad or tablet</option><option>Either</option></select></label>
 </div><label class="chk"><input type="checkbox" name="ok" required> I didn't include my child's name, photos or anything identifying, and I understand this is a playful tool, not therapy.</label>
-<button class="btn" type="submit" style="max-width:360px">Send my request</button>
+<button class="btn" type="submit">Send my request</button>
 <p id="reqMsg" class="note" role="status"></p>
 </form>
 </div>
 </section>
 
 <section>
-<div class="card dash"><h2 style="font-size:24px">When to see a professional</h2><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p><p class="note">Sharing your story? Leave out names and photos. <a href="CONTRIBUTING.md">How to share</a> · <a href="guides/parent-guide.md">Parent guide</a> · <a href="guides/safety.md">Safety</a> · <a href="guides/privacy.md">Privacy</a></p></div>
+<h2>When to see a professional</h2>
+<div><p>These are playful tools for parents, not therapy or medical advice. Never force a step. Talk to your pediatrician about a child psychologist if a fear has lasted months, keeps your child from normal things like school or sleep, causes panic, or is getting worse.</p></div>
 </section>
-<footer>Open source. Code MIT, guides CC BY 4.0. Made by a dad and his 4-year-old.</footer>
+<footer>Made by a dad and his 4-year-old. Open source: code MIT, guides CC BY 4.0. Sharing your story? Leave out names and photos. <a href="CONTRIBUTING.md">How to share</a>, <a href="guides/parent-guide.md">parent guide</a>, <a href="guides/safety.md">safety</a>, <a href="guides/privacy.md">privacy</a></footer>
 </div>
 <script>
 /* ---- Request form settings: fill in ONE of these before launch ----
