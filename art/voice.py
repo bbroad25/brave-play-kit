@@ -3,9 +3,6 @@ from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.int8.onnx','voices-v1.0.bin')
 s=open('/home/claude/repo/templates/brave-ladder/index.html').read()
 L=[]
-for m in re.finditer(r'steps:\[(.*?)\]',s,re.S):
-    for q in re.findall(r'"([^"]+)"',m[1]):
-        if q not in L:L.append(q)
 alt={"There's {thing}, way over there. We can just look.":"There it is, way over there. We can just look.","Let's wave at {thing}. Hello over there!":"Let's wave at it. Hello over there!","Right next to {thing}. Look how brave you are!":"Right next to it. Look how brave you are!"}
 L+=["Tap any lantern to light it. You're the boss.","Hi! Tap any lantern to light it. You're the boss.","You made that happen, and you made it stop!","You let go, so it stopped. You're the boss.","Every lantern is lit! Now hold the blue button to make it go.","All stopped. You're the boss.","A party hat! How fancy.","Silly glasses! What a goofball.","Teeny tiny!","Everybody dance!","Quiet.","Medium.","Loud!","How did that feel?","Easy! You are getting so brave. Pick a light for your sky.","Wobbly is okay. You were brave and wobbly at the same time. Pick a light for your sky.","Thanks for telling me. Next time we can stay at the very first lantern. Pick a light for your sky.","Look at all the lights in your sky!"]
 N=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve']
@@ -18,7 +15,7 @@ def mp3(a,r,p):
 if __name__=='__main__':
     os.makedirs('out',exist_ok=True);V={}
     for i,t in enumerate(L):
-        a,r=say(alt.get(t) or nums.get(t) or t,'af_heart');n=f'v{i:02d}';mp3(a,r,f'out/{n}.mp3');V[t]=n
+        a,r=say(alt.get(t) or nums.get(t) or t,'af_bella');n=f'v{i:02d}';mp3(a,r,f'out/{n}.mp3');V[t]=n
         d=len(a)/r;w=len(t.split());
         if d>w*.75+1.2 or d<w*.16:print('odd length',round(d,1),t)
     json.dump(V,open('map.json','w'))
