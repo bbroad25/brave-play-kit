@@ -22,16 +22,19 @@ h1{font-size:clamp(44px,11.5vw,68px);line-height:.98;letter-spacing:-1.6px;margi
 h2{font-size:27px;line-height:1.12;letter-spacing:-.4px;margin:0}
 h3{font-size:20px;line-height:1.2;margin:0 0 4px}
 p{margin:0 0 14px}p:last-child{margin-bottom:0}
-.hero{display:grid;gap:30px;padding-top:40px;position:relative}
+.hero{display:grid;gap:34px;padding-top:62px;position:relative}
 .lead{font-size:20px;color:var(--soft);margin:18px 0 0;max-width:30em}
 .acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}
 .btn{display:inline-block;background:var(--sun);color:var(--night);font:800 18px Nunito,sans-serif;padding:13px 22px;border-radius:12px;border:0;text-decoration:none;cursor:pointer}
 .btn:hover{background:#FFE39A;color:var(--night)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8FA8FF;outline-offset:3px}
 .acts::before{content:"";order:1;flex-basis:100%;height:0;margin-top:-14px}.acts .txt{order:2;font-weight:800}
-figure{margin:0}
-figure img{display:block;width:100%;height:auto;border-radius:14px}
-figcaption{font-size:15px;color:var(--dim);margin-top:8px}
+.card{position:relative;background:var(--deep);border:3px solid var(--cream);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--sun)}
+.card p{font-size:15.5px;color:var(--soft);margin:4px 0 0}
+.ladder{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:12px}
+.ladder li{display:flex;gap:14px;align-items:center;font-weight:700;font-size:17px;color:var(--cream);margin:0;padding:0}
+.dot{width:40px;height:40px;border-radius:50%;color:var(--night);border:3px solid var(--cream);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.moon{position:absolute;right:18px;top:46px;width:62px;height:62px}
 section{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:grid;gap:14px;scroll-margin-top:8px}
 section>div{min-width:0}
 ol{margin:0;padding-left:1.35em}
@@ -51,7 +54,8 @@ form .btn{margin-top:18px}
 footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
 @media (min-width:860px){
  .wrap{padding-top:24px}
- .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:52px;align-items:center;padding-top:48px}
+ .hero{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:52px;align-items:center;padding-top:88px}
+ .moon{right:34px;top:58px;width:84px;height:84px}
  section{grid-template-columns:270px minmax(0,1fr);gap:44px;margin-top:52px;padding-top:34px}
  .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -59,14 +63,22 @@ footer{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-si
 <div class="sky"><svg class="stars" viewBox="0 0 1500 560" fill="#F5EFD8" aria-hidden="true"><circle cx="1275" cy="261" r="1.4" opacity="0.35"/><circle cx="953" cy="255" r="0.9" opacity="0.5"/><circle cx="231" cy="380" r="1.9" opacity="0.5"/><circle cx="779" cy="104" r="1.1" opacity="0.35"/><circle cx="1497" cy="221" r="1.9" opacity="0.7"/><circle cx="372" cy="398" r="1.1" opacity="0.35"/><circle cx="284" cy="455" r="1.1" opacity="0.5"/><circle cx="3" cy="5" r="1.1" opacity="0.5"/><circle cx="339" cy="170" r="1.4" opacity="0.7"/><circle cx="407" cy="209" r="1.1" opacity="0.5"/><circle cx="784" cy="305" r="0.9" opacity="0.7"/><circle cx="849" cy="169" r="1.1" opacity="0.7"/><circle cx="133" cy="339" r="1.4" opacity="0.35"/><circle cx="1220" cy="346" r="0.9" opacity="0.7"/><circle cx="727" cy="313" r="1.9" opacity="0.7"/><circle cx="378" cy="492" r="1.9" opacity="0.5"/><circle cx="116" cy="262" r="0.9" opacity="0.7"/><circle cx="827" cy="18" r="1.9" opacity="0.7"/><circle cx="770" cy="9" r="1.9" opacity="0.35"/><circle cx="1449" cy="185" r="1.1" opacity="0.35"/><circle cx="503" cy="473" r="1.4" opacity="0.7"/><circle cx="1074" cy="256" r="1.9" opacity="0.35"/><circle cx="1207" cy="376" r="1.4" opacity="0.35"/><circle cx="886" cy="93" r="1.1" opacity="0.7"/><circle cx="1050" cy="371" r="1.1" opacity="0.7"/><circle cx="564" cy="94" r="1.4" opacity="0.7"/><circle cx="627" cy="181" r="0.9" opacity="0.5"/><circle cx="1476" cy="316" r="1.9" opacity="0.5"/><circle cx="1474" cy="49" r="0.9" opacity="0.9"/><circle cx="65" cy="243" r="1.4" opacity="0.7"/><circle cx="933" cy="431" r="1.1" opacity="0.35"/><circle cx="1307" cy="33" r="1.9" opacity="0.7"/><circle cx="424" cy="133" r="1.1" opacity="0.9"/><circle cx="218" cy="172" r="1.9" opacity="0.7"/><circle cx="305" cy="60" r="1.9" opacity="0.7"/><circle cx="289" cy="464" r="1.1" opacity="0.9"/><circle cx="999" cy="325" r="1.9" opacity="0.7"/><circle cx="596" cy="481" r="1.9" opacity="0.5"/><circle cx="230" cy="386" r="1.1" opacity="0.9"/><circle cx="693" cy="184" r="0.9" opacity="0.9"/><circle cx="557" cy="527" r="1.4" opacity="0.35"/><circle cx="728" cy="35" r="1.4" opacity="0.7"/><circle cx="1145" cy="287" r="1.9" opacity="0.7"/><circle cx="1414" cy="300" r="1.4" opacity="0.5"/><circle cx="1189" cy="11" r="1.9" opacity="0.7"/><circle cx="667" cy="280" r="1.9" opacity="0.7"/><circle cx="1024" cy="365" r="1.4" opacity="0.7"/><circle cx="1319" cy="353" r="1.9" opacity="0.7"/><circle cx="353" cy="460" r="1.4" opacity="0.7"/><circle cx="1061" cy="145" r="1.1" opacity="0.5"/><circle cx="741" cy="488" r="1.4" opacity="0.35"/><circle cx="1473" cy="426" r="1.1" opacity="0.9"/><circle cx="619" cy="277" r="0.9" opacity="0.5"/><circle cx="327" cy="451" r="1.1" opacity="0.5"/><circle cx="1404" cy="184" r="0.9" opacity="0.9"/><circle cx="463" cy="169" r="0.9" opacity="0.5"/><circle cx="226" cy="324" r="1.1" opacity="0.9"/><circle cx="396" cy="36" r="1.9" opacity="0.9"/><circle cx="719" cy="389" r="0.9" opacity="0.5"/><circle cx="487" cy="382" r="0.9" opacity="0.7"/><circle cx="830" cy="285" r="1.9" opacity="0.35"/><circle cx="1410" cy="382" r="0.9" opacity="0.7"/><circle cx="194" cy="302" r="1.4" opacity="0.7"/><circle cx="720" cy="132" r="1.9" opacity="0.9"/><circle cx="1154" cy="378" r="1.9" opacity="0.5"/><circle cx="321" cy="391" r="1.9" opacity="0.5"/><circle cx="272" cy="93" r="1.4" opacity="0.35"/><circle cx="782" cy="110" r="1.4" opacity="0.5"/><circle cx="666" cy="384" r="1.9" opacity="0.9"/><circle cx="463" cy="505" r="1.4" opacity="0.9"/></svg></div>
 <div class="wrap">
 <nav><a class="logo" href="#">Brave Play Kit</a><a href="https://github.com/bbroad25/brave-play-kit">GitHub</a></nav>
+<svg class="moon" viewBox="0 0 84 84" aria-hidden="true"><path d="M52 3A41 41 0 1 0 80 58 37 37 0 0 1 52 3z" fill="#FFD66B"/></svg>
 <div class="hero">
 <div>
 <h1>Small games for big fears.</h1>
 <p class="lead">Turn the thing your kid is scared of into a silly game you play together, one tiny step at a time.</p>
 <div class="acts"><a class="btn" href="templates/brave-ladder/">Play a game now</a><a class="txt" href="#make">Make your own</a><a class="txt" href="#request">Ask us to make one</a></div>
 </div>
-<figure><a href="games/tie-it-down/"><img src="img/tie-it-down.jpg" width="1280" height="1112" alt="A snowy yard at night. An inflatable Santa, snowman and penguin lean in the wind, held down by ropes."></a>
-<figcaption>Tie It Down, the first game. The wind is on. Nobody's going anywhere.</figcaption></figure>
+<div class="card">
+<h2>The Brave Ladder</h2>
+<p>Every game climbs the same way. Your kid picks each step.</p>
+<ol class="ladder">
+<li><span class="dot" style="background:#FFD66B;transform:rotate(-6deg)">1</span>See it from far away</li>
+<li><span class="dot" style="background:#FF7AB6;transform:rotate(5deg)">2</span>Make it silly</li>
+<li><span class="dot" style="background:#8FA8FF;transform:rotate(-4deg)">3</span>Get a little closer</li>
+<li><span class="dot" style="background:#5FD39A;transform:rotate(6deg)">4</span>The big brave moment</li>
+</ol></div>
 </div>
 
 <section>
