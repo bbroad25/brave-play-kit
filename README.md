@@ -22,7 +22,8 @@ Use the [bravery check](guides/bravery-check.md): rate how scared your child is 
 - [RULES.md](RULES.md): the 8 brave-play design rules
 - [prompts/](prompts/): the template prompt and real build prompts
 - [templates/](templates/): Brave Ladder, a ready-to-play game for any fear that follows all 8 rules
-- [games/tie-it-down](games/tie-it-down/): play the original ([live](https://claude.ai/artifact/2xPTeo83WB1txbuXtmoBqG))
+- [games/tie-it-down](games/tie-it-down/): the original, for wind and inflatables ([play](https://brave-play-kit.vercel.app/games/tie-it-down/))
+- [games/dog-friends](games/dog-friends/): meet realistic dogs at your own pace ([play](https://brave-play-kit.vercel.app/games/dog-friends/)). The dogs, people and streets are AI-generated pictures. The voice is Kokoro, an open-source voice.
 - [tools/bravery-check](tools/bravery-check/): the before-and-after check
 - [guides/parent-guide.md](guides/parent-guide.md): playtesting tips
 - [guides/safety.md](guides/safety.md): when to see a professional

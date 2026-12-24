@@ -1,9 +1,9 @@
 # Kids' privacy
 
-Brave Play games are built to collect nothing about children. Keep it that way.
+Brave Play games don't ask for or send anything about your child. Keep it that way.
 
 ## Rules for every game and tool in this repo
-- **No accounts, no analytics, no tracking.** No Google Analytics, pixels or third-party scripts that track visitors.
+- **No accounts, no ads, no tracking scripts in games you add.** No Google Analytics or pixels. (The hosted site itself counts page visits with Vercel Web Analytics, and the For parents page says so.)
 - **No data leaves the device.** Progress (stickers, ratings) is saved only in the browser's local storage on that device.
 - **No real kids in shared games.** Remove real names, faces, voices and photos of children and family before sharing. Use editable settings or generic labels ("Big Sister", "Grandma's dog").
 - **Never upload children's photos** to this repo or the site.

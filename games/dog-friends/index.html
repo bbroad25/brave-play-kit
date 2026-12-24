@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2ebdb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Meet a friendly dog at your own pace. Come closer, pet, share a treat, cross the street, or tap WAIT.">
+  <meta property="og:title" content="Dog Friends"><meta property="og:image" content="https://brave-play-kit.vercel.app/img/share.jpg">
+  <title>Dog Friends: Brave Play Kit</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="../../img/icon.png">
+  <link rel="apple-touch-icon" href="../../img/icon.png">
+  <script defer src="data.js"></script>
+  <script defer src="dog-layouts.js"></script>
+  <script defer src="photo-assets.js"></script>
+  <script defer src="dog-core.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="voice-lines.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main id="app" class="game-shell" data-phase="home">
+  <div id="scene" class="scene">
+    <div id="camera" class="camera">
+      <img id="street" class="street" src="assets/backgrounds/street-near.webp" alt="A sunny neighborhood sidewalk, seen from a child's height">
+      <img id="far-street" class="street far-street" src="assets/backgrounds/street-far.webp" alt="The view from the opposite sidewalk">
+      <div id="owner-anchor" class="owner-anchor"><span class="ground-shadow"></span><img id="owner" src="assets/people/alex-wave.webp" alt="Alex is here with Bear"></div>
+      <div id="dog-shadow" class="dog-shadow"></div>
+      <canvas id="dog-canvas" width="512" height="512" aria-hidden="true"></canvas>
+      <button id="dog-touch" class="dog-touch" aria-label="Invite Bear a little closer" hidden></button>
+    </div>
+    <img id="pet-hand" class="pet-hand" src="assets/hands/palm.webp" alt="Your hand gently stroking Bear" hidden>
+    <img id="flying-treat" class="flying-treat" src="assets/ui/treat.webp" alt="A treat for Bear" hidden>
+    <img id="kiss-closeup" class="kiss-closeup" data-photo="dogs/bear/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bear gives a silly screen kiss" hidden>
+    <canvas id="wipe-canvas" class="wipe-canvas" aria-label="Wipe the silly slobber away with your finger" hidden></canvas>
+    <div id="effects" class="effects" aria-hidden="true"></div>
+    <div id="countdown" class="countdown" aria-live="off" hidden></div>
+    <img id="wipe-hint" class="wipe-hint" src="assets/hands/palm.webp" alt="" aria-hidden="true" hidden>
+  </div>
+
+  <header class="quiet-tools">
+    <button id="all-done" class="quiet-icon" aria-label="All done. Go home." hidden><span class="home-symbol" aria-hidden="true"></span></button>
+    <button id="parent-open" class="quiet-icon parent-open" aria-label="Grown-up settings and dog friends"><span aria-hidden="true">•••</span></button>
+  </header>
+
+  <div id="caption" class="caption" hidden></div>
+  <div id="play-controls" class="play-controls" hidden>
+    <button id="cross" class="cross-control" aria-label="Walk across the street"><img src="assets/backgrounds/street-far.webp" alt=""><span>Cross</span></button>
+    <button id="next-friend" class="next-friend" aria-label="Meet the next dog friend" hidden><span class="play-symbol" aria-hidden="true"></span><span>Next friend</span></button>
+    <button id="wait" class="round-control wait-control" aria-label="Wait. Stop coming closer, and sit.">
+      <img id="stop-hand" src="assets/hands/palm.webp" alt=""><span id="resume-symbol" class="play-symbol" aria-hidden="true" hidden></span><span id="wait-word">WAIT!</span>
+    </button>
+    <button id="treat" class="treat-prop" aria-label="Drag this treat to Bear, or tap to toss it"><img src="assets/ui/treat.webp" alt="Dog treat" draggable="false"></button>
+    <button id="space" class="space-control" aria-label="Give me more space" hidden><img src="assets/backgrounds/street-near.webp" alt=""><span aria-hidden="true">↔</span></button>
+    <button id="kiss" class="round-control kiss-control" aria-label="Ask Bear for a silly kiss"><img class="kiss-picture" data-photo="dogs/bear/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><img class="kiss-heart" src="assets/ui/heart.webp" alt=""><span id="ready-symbol" class="ready-symbol" aria-hidden="true" hidden>▶</span></button>
+  </div>
+
+  <section id="home" class="home" aria-label="Choose a dog friend">
+    <div class="home-title"><p><a class="site-link" href="../../">Brave Play Kit</a></p><h1>Your dog<br><em>friends.</em></h1></div>
+    <div class="family-picks" aria-label="Pick a dog">
+      <button class="family-pick" data-dog="bear" aria-label="Visit Bear"><img data-photo="dogs/bear/sit" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Bear</span></button>
+      <button class="family-pick" data-dog="cocoa" aria-label="Visit Cocoa"><img src="assets/dogs/cocoa/sit.webp" alt=""><span>Cocoa</span></button>
+      <button class="family-pick" data-dog="penny" aria-label="Visit Penny"><img src="assets/dogs/penny/sit.webp" alt=""><span>Penny</span></button>
+      <button class="family-pick" data-dog="snowy" aria-label="Visit Snowy"><img src="assets/dogs/snowy/sit.webp" alt=""><span>Snowy</span></button>
+    </div>
+    <div class="home-actions">
+      <button id="start" class="start-button" aria-label="Go for a walk. Meet neighborhood dogs"><img src="assets/backgrounds/street-near.webp" alt=""><span>Go for a walk</span></button>
+      <button id="more-dogs" class="more-dogs" aria-label="Choose from all the neighborhood dog friends"><img src="assets/dogs/biscuit/sit.webp" alt=""><span>More pups</span></button>
+    </div>
+    <p id="loading-status" class="loading-status" role="status" hidden>Getting Bear ready…</p>
+  </section>
+
+  <dialog id="dog-picker" class="dog-picker" aria-labelledby="dog-picker-title">
+    <header><h2 id="dog-picker-title">Pick a pup!</h2><button id="picker-close" class="quiet-icon" aria-label="Back to the home screen"><span class="home-symbol" aria-hidden="true"></span></button></header>
+    <div id="dog-choices" class="dog-choices" aria-label="Neighborhood dog pictures"></div>
+  </dialog>
+
+  <dialog id="parent-dialog" class="parent-dialog">
+    <form method="dialog">
+      <header><div><p class="eyebrow">DOG FRIENDS</p><h2>For grown-ups</h2></div><button class="dialog-done" value="close">Done</button></header>
+      <p class="parent-intro">Sit together, and let your child choose everything. Pick a dog, or go for a walk to meet one. Tap the dog to invite a hello, then tap to pet. Drag or tap the biscuit for a treat. The kiss picture asks for a kiss; a second ready tap starts the countdown. Cross takes your child to the other sidewalk with a grown-up, and earns a star too.</p>
+      <div class="settings-list">
+        <label class="setting-row"><span>Sound &amp; voice</span><input id="setting-sound" type="checkbox"></label>
+        <label class="setting-row"><span>Cheerful music</span><input id="setting-music" type="checkbox"></label>
+        <label class="setting-row"><span>Soft dog sounds</span><input id="setting-dogs" type="checkbox"></label>
+        <label class="setting-row"><span>Gentle movement</span><input id="setting-motion" type="checkbox"></label>
+        <label class="setting-row"><span>Silly screen kisses</span><input id="setting-kisses" type="checkbox"></label>
+        <label class="setting-row"><span>Show spoken captions</span><input id="setting-captions" type="checkbox"></label>
+      </div>
+      <label class="voice-label" for="voice-select" hidden>Narrator voice</label><select id="voice-select" hidden></select><button type="button" class="secondary-button" id="test-voice">Hear the voice</button>
+      <section class="friend-album" aria-labelledby="album-title"><h3 id="album-title">My Dog Friends</h3><p id="album-summary" class="parent-note"></p><div id="album-cards" class="album-cards"></div><p id="star-total" class="parent-note"></p></section>
+      <details><summary>Playing together</summary><p>WAIT stops movement immediately; the dog then gently sits in place. The green play button continues only when your child chooses. Cross is available without saying hello first. Once across, the dog passes on the other side, the owner waves, and the game waits for the Next friend tap. Choosing space, crossing, or WAIT earns a star too.</p><p>Ask before approaching a real dog and keep a grown-up close. Screen kisses are pretend. In real life, keep faces away from dogs' mouths. A real dog may not know the word WAIT.</p><p>Progress stays in this browser. The game uses no accounts, ads, microphone, or camera. The dogs and people are computer-made pictures. The album tracks each dog separately, including friends met from across the street.</p></details>
+      <details><summary>Save or reset progress</summary><button type="button" class="secondary-button" id="export-progress">Download progress</button><label class="secondary-button file-label">Restore progress<input id="import-progress" type="file" accept="application/json,.json"></label><button type="button" class="reset-button" id="reset-progress">Reset the album</button><p id="save-status" role="status"></p></details>
+    </form>
+  </dialog>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+</main>
+</body>
+</html>
