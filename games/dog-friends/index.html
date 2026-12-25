@@ -26,14 +26,14 @@
     <div id="camera" class="camera">
       <img id="street" class="street" src="assets/backgrounds/street-near.webp" alt="A sunny neighborhood sidewalk, seen from a child's height">
       <img id="far-street" class="street far-street" src="assets/backgrounds/street-far.webp" alt="The view from the opposite sidewalk">
-      <div id="owner-anchor" class="owner-anchor"><span class="ground-shadow"></span><img id="owner" src="assets/people/alex-wave.webp" alt="Alex is here with Bear"></div>
+      <div id="owner-anchor" class="owner-anchor"><span class="ground-shadow"></span><img id="owner" src="assets/people/alex-wave.webp" alt="Alex is here with Jonah"></div>
       <div id="dog-shadow" class="dog-shadow"></div>
       <canvas id="dog-canvas" width="512" height="512" aria-hidden="true"></canvas>
-      <button id="dog-touch" class="dog-touch" aria-label="Invite Bear a little closer" hidden></button>
+      <button id="dog-touch" class="dog-touch" aria-label="Invite Jonah a little closer" hidden></button>
     </div>
-    <img id="pet-hand" class="pet-hand" src="assets/hands/palm.webp" alt="Your hand gently stroking Bear" hidden>
-    <img id="flying-treat" class="flying-treat" src="assets/ui/treat.webp" alt="A treat for Bear" hidden>
-    <img id="kiss-closeup" class="kiss-closeup" data-photo="dogs/bear/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Bear gives a silly screen kiss" hidden>
+    <img id="pet-hand" class="pet-hand" src="assets/hands/palm.webp" alt="Your hand gently stroking Jonah" hidden>
+    <img id="flying-treat" class="flying-treat" src="assets/ui/treat.webp" alt="A treat for Jonah" hidden>
+    <img id="kiss-closeup" class="kiss-closeup" data-photo="dogs/jonah/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Jonah gives a silly screen kiss" hidden>
     <canvas id="wipe-canvas" class="wipe-canvas" aria-label="Wipe the silly slobber away with your finger" hidden></canvas>
     <div id="effects" class="effects" aria-hidden="true"></div>
     <div id="countdown" class="countdown" aria-live="off" hidden></div>
@@ -52,24 +52,24 @@
     <button id="wait" class="round-control wait-control" aria-label="Wait. Stop coming closer, and sit.">
       <img id="stop-hand" src="assets/hands/palm.webp" alt=""><span id="resume-symbol" class="play-symbol" aria-hidden="true" hidden></span><span id="wait-word">WAIT!</span>
     </button>
-    <button id="treat" class="treat-prop" aria-label="Drag this treat to Bear, or tap to toss it"><img src="assets/ui/treat.webp" alt="Dog treat" draggable="false"></button>
+    <button id="treat" class="treat-prop" aria-label="Drag this treat to Jonah, or tap to toss it"><img src="assets/ui/treat.webp" alt="Dog treat" draggable="false"></button>
     <button id="space" class="space-control" aria-label="Give me more space" hidden><img src="assets/backgrounds/street-near.webp" alt=""><span aria-hidden="true">↔</span></button>
-    <button id="kiss" class="round-control kiss-control" aria-label="Ask Bear for a silly kiss"><img class="kiss-picture" data-photo="dogs/bear/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><img class="kiss-heart" src="assets/ui/heart.webp" alt=""><span id="ready-symbol" class="ready-symbol" aria-hidden="true" hidden>▶</span></button>
+    <button id="kiss" class="round-control kiss-control" aria-label="Ask Jonah for a silly kiss"><img class="kiss-picture" data-photo="dogs/jonah/kiss" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><img class="kiss-heart" src="assets/ui/heart.webp" alt=""><span id="ready-symbol" class="ready-symbol" aria-hidden="true" hidden>▶</span></button>
   </div>
 
   <section id="home" class="home" aria-label="Choose a dog friend">
     <div class="home-title"><p><a class="site-link" href="../../">Brave Play Kit</a></p><h1>Your dog<br><em>friends.</em></h1></div>
     <div class="family-picks" aria-label="Pick a dog">
-      <button class="family-pick" data-dog="bear" aria-label="Visit Bear"><img data-photo="dogs/bear/sit" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Bear</span></button>
-      <button class="family-pick" data-dog="cocoa" aria-label="Visit Cocoa"><img src="assets/dogs/cocoa/sit.webp" alt=""><span>Cocoa</span></button>
-      <button class="family-pick" data-dog="penny" aria-label="Visit Penny"><img src="assets/dogs/penny/sit.webp" alt=""><span>Penny</span></button>
-      <button class="family-pick" data-dog="snowy" aria-label="Visit Snowy"><img src="assets/dogs/snowy/sit.webp" alt=""><span>Snowy</span></button>
+      <button class="family-pick" data-dog="jonah" aria-label="Visit Jonah"><img data-photo="dogs/jonah/sit" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><span>Jonah</span></button>
+      <button class="family-pick" data-dog="deuce" aria-label="Visit Deuce"><img src="assets/dogs/deuce/sit.webp" alt=""><span>Deuce</span></button>
+      <button class="family-pick" data-dog="rosie" aria-label="Visit Rosie"><img src="assets/dogs/rosie/sit.webp" alt=""><span>Rosie</span></button>
+      <button class="family-pick" data-dog="peaches" aria-label="Visit Peaches"><img src="assets/dogs/peaches/sit.webp" alt=""><span>Peaches</span></button>
     </div>
     <div class="home-actions">
       <button id="start" class="start-button" aria-label="Go for a walk. Meet neighborhood dogs"><img src="assets/backgrounds/street-near.webp" alt=""><span>Go for a walk</span></button>
       <button id="more-dogs" class="more-dogs" aria-label="Choose from all the neighborhood dog friends"><img src="assets/dogs/biscuit/sit.webp" alt=""><span>More pups</span></button>
     </div>
-    <p id="loading-status" class="loading-status" role="status" hidden>Getting Bear ready…</p>
+    <p id="loading-status" class="loading-status" role="status" hidden>Getting Jonah ready…</p>
   </section>
 
   <dialog id="dog-picker" class="dog-picker" aria-labelledby="dog-picker-title">

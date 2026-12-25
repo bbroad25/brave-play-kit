@@ -263,12 +263,12 @@
     blend = clamp(blend);
     if (lastDrawDog === dog.id && Math.abs(blend - atlasBlend) < .001) return;
     const canvas = $('dog-canvas'), ctx = canvas.getContext('2d');
-    if (dog.id === 'cocoa' && !atlas) return;
+    if (dog.id === 'deuce' && !atlas) return;
     const visual = dogVisuals.get(dog.id), layout = window.DOG_LAYOUTS[dog.id];
-    if (dog.id !== 'cocoa' && (!visual || !layout)) return;
+    if (dog.id !== 'deuce' && (!visual || !layout)) return;
     lastDrawDog = dog.id; atlasBlend = blend;
     ctx.clearRect(0, 0, 512, 512); ctx.globalCompositeOperation = 'lighter';
-    if (dog.id === 'cocoa') {
+    if (dog.id === 'deuce') {
       const f = blend * 5, a = Math.floor(f), b = Math.min(5, a + 1), mix = f - a;
       ctx.globalAlpha = 1 - mix; ctx.drawImage(atlas, (a % 3) * 512, Math.floor(a / 3) * 512, 512, 512, 0, 0, 512, 512);
       if (mix > 0) { ctx.globalAlpha = mix; ctx.drawImage(atlas, (b % 3) * 512, Math.floor(b / 3) * 512, 512, 512, 0, 0, 512, 512); }
@@ -442,10 +442,10 @@
   }
   async function loadDog(dog) {
     if (dogLoads.has(dog.id)) return dogLoads.get(dog.id);
-    const promise = Promise.all([preload(`dogs/${dog.id}/approach`), preload(`dogs/${dog.id}/sit`), preload(`dogs/${dog.id}/kiss`), preload(`people/${dog.person}-${dog.wavePose || 'wave'}`), preload(`people/${dog.person}-walk`), dog.id === 'cocoa' ? preload('motion/cocoa-settle-atlas') : Promise.resolve(true), window.PhotoArt?.handles(`dogs/${dog.id}/half`) ? preload(`dogs/${dog.id}/half`) : Promise.resolve(true)]).then(parts => {
+    const promise = Promise.all([preload(`dogs/${dog.id}/approach`), preload(`dogs/${dog.id}/sit`), preload(`dogs/${dog.id}/kiss`), preload(`people/${dog.person}-${dog.wavePose || 'wave'}`), preload(`people/${dog.person}-walk`), dog.id === 'deuce' ? preload('motion/deuce-settle-atlas') : Promise.resolve(true), window.PhotoArt?.handles(`dogs/${dog.id}/half`) ? preload(`dogs/${dog.id}/half`) : Promise.resolve(true)]).then(parts => {
       if (!parts.every(Boolean)) { dogLoads.delete(dog.id); return false; }
       dogVisuals.set(dog.id, { approach: parts[0], sit: parts[1], half: parts[6] === true ? null : parts[6] });
-      if (dog.id === 'cocoa') atlas = parts[5];
+      if (dog.id === 'deuce') atlas = parts[5];
       return true;
     });
     dogLoads.set(dog.id, promise); return promise;

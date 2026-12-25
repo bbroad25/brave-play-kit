@@ -1,16 +1,16 @@
-/* Bear's generated sheet is stored intact. The browser reads its four cells
+/* Jonah's generated sheet is stored intact. The browser reads its four cells
    once, aligns paws/head for the game, and keeps small decoded display frames. */
 (() => {
   'use strict';
   const transparent = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   const frames = new Map(), urls = new Map();
   let loading = null;
-  const handles = path => /^dogs\/bear\/(approach|half|sit|kiss)$/.test(path);
+  const handles = path => /^dogs\/jonah\/(approach|half|sit|kiss)$/.test(path);
   function imageFrom(url) {
     return new Promise((resolve, reject) => {
       const image = new Image();
       image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error('Bear’s picture could not load.'));
+      image.onerror = () => reject(new Error('Jonah’s picture could not load.'));
       image.src = url;
     });
   }
@@ -32,7 +32,7 @@
       if (pixels[(y * crop.width + x) * 4 + 3] <= 32) continue;
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     }
-    if (x1 < 0) throw new Error('Missing Bear pose.');
+    if (x1 < 0) throw new Error('Missing Jonah pose.');
     const bounds = { x: x0, y: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
     const centers = [];
     for (let y = Math.ceil(y0 + bounds.height * .12); y < y0 + bounds.height * .32; y++) {
@@ -50,7 +50,7 @@
     frames.set(path, image); urls.set(path, url);
   }
   async function load() {
-    const sheet = await imageFrom(window.DOG_ASSETS?.['dogs/bear/atlas'] || 'assets/dogs/bear/atlas.webp');
+    const sheet = await imageFrom(window.DOG_ASSETS?.['dogs/jonah/atlas'] || 'assets/dogs/jonah/atlas.webp');
     const poses = { approach: measureCell(sheet, 0), sit: measureCell(sheet, 1), half: measureCell(sheet, 2) };
     const kiss = measureCell(sheet, 3);
     const anchor = 245.76, feet = 490;
@@ -65,12 +65,12 @@
       const x = anchor + (b.x - pose.headX) * scale, y = feet - b.height * scale;
       display.getContext('2d').drawImage(pose.crop, b.x, b.y, b.width, b.height, x, y, b.width * scale, b.height * scale);
       layout[name] = { draw: { x: 0, y: 0, width: 512, height: 512 }, normalizedHeadBand: [y + b.height * scale * .14, y + b.height * scale * .39] };
-      tasks.push(remember('dogs/bear/' + name, display));
+      tasks.push(remember('dogs/jonah/' + name, display));
     }
     const closeup = canvas(), b = kiss.bounds, closeScale = Math.min(496 / b.width, 496 / b.height);
     closeup.getContext('2d').drawImage(kiss.crop, b.x, b.y, b.width, b.height, (512 - b.width * closeScale) / 2, 504 - b.height * closeScale, b.width * closeScale, b.height * closeScale);
-    tasks.push(remember('dogs/bear/kiss', closeup));
-    window.DOG_LAYOUTS.bear = layout;
+    tasks.push(remember('dogs/jonah/kiss', closeup));
+    window.DOG_LAYOUTS.jonah = layout;
     await Promise.all(tasks);
   }
   function get(path) {

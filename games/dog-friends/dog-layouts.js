@@ -10,11 +10,11 @@
  * Mouth anchors are omitted (null): alpha does not reliably locate a dog's mouth.
  * heightCorrection is optional if the caller wants the same visible-height scale
  * for wide breeds before applying its dog.size. It is 1 for tall/compact poses.
- * Cocoa intentionally retains its separate six-frame atlas and has no entry.
+ * Deuce intentionally retains its separate six-frame atlas and has no entry.
  * Asset audit: 132 of 132 expected PNG/WebP dog pose files exist with true alpha.
  */
 window.DOG_LAYOUTS = {
-  "penny": {
+  "rosie": {
     "canvasSize": 512,
     "anchorX": 245.76,
     "feetY": 490,
@@ -22,7 +22,7 @@ window.DOG_LAYOUTS = {
     "heightCorrection": 1.0,
     "sitHeightRatio": 0.975,
     "approach": {
-      "path": "assets/dogs/penny/approach.webp",
+      "path": "assets/dogs/rosie/approach.webp",
       "width": 702,
       "height": 768,
       "bounds": [
@@ -45,7 +45,7 @@ window.DOG_LAYOUTS = {
       ],
       "transparentFraction": 0.637904,
       "source": {
-        "path": "art-source/dogs/penny/approach.png",
+        "path": "art-source/dogs/rosie/approach.png",
         "width": 1199,
         "height": 1312,
         "bounds": [
@@ -99,7 +99,7 @@ window.DOG_LAYOUTS = {
       "mouthAnchor": null
     },
     "sit": {
-      "path": "assets/dogs/penny/sit.webp",
+      "path": "assets/dogs/rosie/sit.webp",
       "width": 768,
       "height": 768,
       "bounds": [
@@ -122,7 +122,7 @@ window.DOG_LAYOUTS = {
       ],
       "transparentFraction": 0.67206,
       "source": {
-        "path": "art-source/dogs/penny/sit.png",
+        "path": "art-source/dogs/rosie/sit.png",
         "width": 1254,
         "height": 1254,
         "bounds": [
@@ -176,7 +176,7 @@ window.DOG_LAYOUTS = {
       "mouthAnchor": null
     }
   },
-  "snowy": {
+  "peaches": {
     "canvasSize": 512,
     "anchorX": 245.76,
     "feetY": 490,
@@ -184,7 +184,7 @@ window.DOG_LAYOUTS = {
     "heightCorrection": 1.0,
     "sitHeightRatio": 0.975,
     "approach": {
-      "path": "assets/dogs/snowy/approach.webp",
+      "path": "assets/dogs/peaches/approach.webp",
       "width": 705,
       "height": 768,
       "bounds": [
@@ -207,7 +207,7 @@ window.DOG_LAYOUTS = {
       ],
       "transparentFraction": 0.592208,
       "source": {
-        "path": "art-source/dogs/snowy/approach.png",
+        "path": "art-source/dogs/peaches/approach.png",
         "width": 1201,
         "height": 1309,
         "bounds": [
@@ -261,7 +261,7 @@ window.DOG_LAYOUTS = {
       "mouthAnchor": null
     },
     "sit": {
-      "path": "assets/dogs/snowy/sit.webp",
+      "path": "assets/dogs/peaches/sit.webp",
       "width": 768,
       "height": 768,
       "bounds": [
@@ -284,7 +284,7 @@ window.DOG_LAYOUTS = {
       ],
       "transparentFraction": 0.606098,
       "source": {
-        "path": "art-source/dogs/snowy/sit.png",
+        "path": "art-source/dogs/peaches/sit.png",
         "width": 1254,
         "height": 1254,
         "bounds": [

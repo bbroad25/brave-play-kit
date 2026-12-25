@@ -1,8 +1,8 @@
 window.DOGS = [
-  {id:'bear',name:'Bear',breed:'Black flat-coated retriever',mood:'happy and gentle',energy:0,size:1.04,owner:'Alex',person:'alex',family:true,pronoun:'he',weightLb:70,introduction:"Hi! This is Bear, with his big happy smile. Alex is here too. You choose!"},
-  {id:'cocoa',name:'Cocoa',breed:'Chocolate Labrador',mood:'calm and gentle',energy:0,size:1,owner:'Maya',person:'maya',family:true,pronoun:'he'},
-  {id:'penny',name:'Penny',breed:'Brown Lab mix',mood:'happy and excited',energy:1,size:.87,owner:'Alex',person:'alex',family:true,pronoun:'she'},
-  {id:'snowy',name:'Snowy',breed:'Little fluffy dog',mood:'calm and sweet',energy:0,size:.49,owner:'Maya',person:'maya',family:true,pronoun:'she'},
+  {id:'jonah',name:'Jonah',breed:'Black flat-coated retriever',mood:'happy and gentle',energy:0,size:1.04,owner:'Alex',person:'alex',family:true,pronoun:'he',weightLb:70,introduction:"Hi! This is Jonah, with his big happy smile. Alex is here too. You choose!"},
+  {id:'deuce',name:'Deuce',breed:'Chocolate Labrador',mood:'calm and gentle',energy:0,size:1,owner:'Maya',person:'maya',family:true,pronoun:'he'},
+  {id:'rosie',name:'Rosie',breed:'Brown Lab mix',mood:'happy and excited',energy:1,size:.87,owner:'Alex',person:'alex',family:true,pronoun:'she'},
+  {id:'peaches',name:'Peaches',breed:'Little fluffy dog',mood:'calm and sweet',energy:0,size:.49,owner:'Maya',person:'maya',family:true,pronoun:'she'},
   {id:'biscuit',name:'Biscuit',breed:'Corgi',mood:'excited to meet you',energy:1,size:.56,owner:'Alex',person:'alex',pronoun:'he'},
   {id:'noodle',name:'Noodle',breed:'Dachshund',mood:'calm and curious',energy:0,size:.47,owner:'Maya',person:'maya',pronoun:'he'},
   {id:'scout',name:'Scout',breed:'Border collie',mood:'a little wiggly',energy:2,size:.88,owner:'Alex',person:'alex',pronoun:'he'},

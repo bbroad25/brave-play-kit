@@ -1,7 +1,7 @@
 import re
 src=open('art.py').read();exec(src[:src.index("\nsz={}")])
 from PIL import Image
-P=Image.open('/home/claude/repo/games/dog-friends/assets/dogs/cocoa/sit.webp').convert('RGBA');P=P.crop(P.getbbox());h=int(236*2);P=P.resize((int(P.width*h/P.height),h))
+P=Image.open('/home/claude/repo/games/dog-friends/assets/dogs/deuce/sit.webp').convert('RGBA');P=P.crop(P.getbbox());h=int(236*2);P=P.resize((int(P.width*h/P.height),h))
 def bg(d):
     d.line([(6,322),(120,317),(260,323),(434,318)],GRN,7)
     d.fill([(12,300),(428,300),(436,316),(4,316)],'#D9DCE3',9,0)

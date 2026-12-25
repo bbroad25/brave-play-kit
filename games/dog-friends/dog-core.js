@@ -5,7 +5,7 @@
   const COMFY = .62;
   const CLOSE = .78;
   const EPSILON = 1e-8;
-  const DEFAULT_DOG = Object.freeze({ id: 'cocoa', name: 'Cocoa', energy: 0, size: 1, owner: 'Maya', person: 'maya', family: true, pronoun: 'he' });
+  const DEFAULT_DOG = Object.freeze({ id: 'deuce', name: 'Deuce', energy: 0, size: 1, owner: 'Maya', person: 'maya', family: true, pronoun: 'he' });
 
   /**
    * Dog encounter logic. The renderer owns every visual and audio asset.
@@ -15,7 +15,7 @@
    * sitBlend is continuous: 0 = standing, 1 = seated. `seated` is true only after
    * the sit finishes. This also keeps an interrupted rise/sit from jumping poses.
    * count(3) fires on the explicit ready tap; count(2) and count(1) follow later.
-   * start(dog) accepts a dog descriptor and defaults to Cocoa. Every reward
+   * start(dog) accepts a dog descriptor and defaults to Deuce. Every reward
    * includes that descriptor as `dog`. Explicit next calls next(previousDog).
    * cross/pass are 0..1 scene positions, retained exactly through WAIT/resume.
    *
